@@ -1,0 +1,99 @@
+<!doctype html><html lang="gl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Creador de retratos · Libro de Heroes</title>
+<style>
+:root{--papel:#f4e8cc;--papel2:#eadbb6;--tinta:#2b1d14;--rubrica:#6b1f1f;--ouro:#a47a2a;--liña:#cbb78a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#2a1f17;color:var(--tinta);font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;overflow:hidden}
+.app{height:100dvh;max-width:1100px;margin:0 auto;background:var(--papel);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto}
+.app>*,.lado>*{min-width:0}
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;border-bottom:1px solid var(--liña)}
+header h1{font-size:1rem;margin:0;letter-spacing:.06em;font-variant:small-caps;color:var(--rubrica)}
+header span{font-size:.8rem;font-style:italic;opacity:.7}
+.prev{min-height:0;display:flex;align-items:center;justify-content:center;padding:8px;container-type:size}
+.prev .marco{height:min(100cqh,120cqw);aspect-ratio:5/6;border:3px double var(--ouro);border-radius:10px;overflow:hidden;background:#f3e6c4;box-shadow:0 2px 10px rgba(60,40,20,.25)}
+.prev svg{width:100%;height:100%;display:block}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;border-top:1px solid var(--liña);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;font:inherit;font-size:.92rem;padding:8px 13px;min-height:40px;border:1px solid var(--liña);border-radius:999px;background:transparent;color:var(--tinta);cursor:pointer}
+.tabs button.on{background:var(--rubrica);border-color:var(--rubrica);color:#fbf1dc}
+.panel{padding:4px 10px 6px;height:178px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.fila{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:thin}
+.op{flex:0 0 auto;width:70px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:center}
+.op .m{width:70px;height:70px;border:2px solid var(--liña);border-radius:8px;overflow:hidden;background:#f3e6c4;display:block}
+.op.on .m{border-color:var(--rubrica);box-shadow:0 0 0 2px var(--rubrica)}
+.op svg{width:100%;height:100%;display:block}
+.op small{display:block;font-size:.7rem;line-height:1.1;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cores{display:flex;gap:7px;overflow-x:auto;align-items:center;padding:3px 2px;scrollbar-width:none}
+.cores::-webkit-scrollbar{display:none}
+.cores em{flex:0 0 auto;font-size:.75rem;width:46px;opacity:.75}
+.cor{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:2px solid rgba(43,29,20,.35);cursor:pointer;padding:0}
+.cor.on{box-shadow:0 0 0 2px var(--papel),0 0 0 4px var(--rubrica)}
+.barra{display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--liña);background:var(--papel2)}
+.barra button{font:inherit;font-size:.95rem;min-height:44px;border-radius:8px;border:1px solid var(--tinta);background:#fbf3df;color:var(--tinta);cursor:pointer;padding:0 14px}
+.barra .pri{flex:1;background:var(--rubrica);border-color:var(--rubrica);color:#fbf1dc;font-variant:small-caps;letter-spacing:.05em}
+.barra .az{flex:1}
+.barra button:disabled{opacity:.4}
+button:focus-visible{outline:3px solid #2f6f6a;outline-offset:2px}
+@media (min-width:820px) and (min-height:520px){
+ .app{grid-template-columns:minmax(300px,42%) 1fr;grid-template-rows:auto minmax(0,1fr) auto;column-gap:0}
+ header{grid-column:1/3}.prev{grid-row:2;grid-column:1;padding:16px}
+ .lado{grid-row:2;grid-column:2;display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--liña)}
+ .tabs{flex-wrap:wrap;overflow:visible;border-top:0;padding:12px}
+ .panel{height:auto;flex:1;min-height:0;justify-content:flex-start;padding:4px 12px 12px;overflow:auto}
+ .fila{flex-wrap:wrap;overflow:visible}.op,.op .m{width:92px}.op .m{height:92px}.op small{font-size:.8rem}
+ .cores{flex-wrap:wrap;overflow:visible}.cor{width:40px;height:40px}
+ .barra{grid-column:1/3}.barra .pri,.barra .az{flex:0 0 auto;min-width:200px}.barra{justify-content:flex-end}
+}
+@media (max-width:819px){.lado{display:contents}.panel.dous .op,.panel.dous .op .m{width:58px}.panel.dous .op .m{height:58px}.panel.dous{gap:3px}.panel.dous .cor{width:32px;height:32px}}
+@media (max-height:560px) and (max-width:819px){.panel{height:150px}.op,.op .m{width:60px}.op .m{height:60px}}
+</style></head><body>
+<div class="app">
+ <header><h1>Retrato do heroe</h1><span id="estado"></span></header>
+ <div class="prev"><div class="marco" id="prev" role="img" aria-label="Retrato"></div></div>
+ <div class="lado"><nav class="tabs" id="tabs" aria-label="Partes do retrato"></nav><div class="panel" id="panel"></div></div>
+ <div class="barra"><button class="az" id="bAzar">Sorpréndeme</button><button id="bDes" aria-label="Desfacer" disabled>↶ Desfacer</button><button class="pri" id="bPng">Gardar retrato</button></div>
+</div>
+<script>
+/*RETRATO_JS*/
+const CATS=[
+ {k:'rostro',n:'Rostro',campo:'forma',src:R_FORMAS,vb:'60 40 280 280',cores:[['pel','Pel',R_COR.pel]]},
+ {k:'ollos',n:'Ollos',campo:'ollos',src:R_OLLOS,vb:'125 135 150 150',cores:[['corOllos','Cor',R_COR.ollos]]},
+ {k:'cellas',n:'Cellas',campo:'cellas',src:R_CELLAS,vb:'125 125 150 150'},
+ {k:'nariz',n:'Nariz',campo:'nariz',src:R_NARICES,vb:'140 185 120 120'},
+ {k:'boca',n:'Boca',campo:'boca',src:R_BOCAS,vb:'140 225 120 120'},
+ {k:'orellas',n:'Orellas',campo:'orellas',src:R_ORELLAS,vb:'215 115 170 170',forza:1},
+ {k:'pelo',n:'Pelo',campo:'pelo',src:R_PELOS,vb:'40 0 320 320',cores:[['corPelo','Cor',R_COR.pelo]]},
+ {k:'barba',n:'Barba',campo:'barba',src:R_BARBAS,vb:'90 190 220 220'},
+ {k:'roupa',n:'Roupa',campo:'roupa',src:R_ROUPAS,vb:'60 280 280 204',cores:[['corRoupa','Cor',R_COR.roupa],['cor2','Detalle',['#d1a23a'].concat(R_COR.roupa)]]},
+ {k:'corpo',n:'Corpo',campo:'corpo',src:R_CORPOS,vb:'0 210 400 274'},
+ {k:'extras',n:'Extras',multi:'extras',src:R_EXTRAS,vb:'50 30 300 300'},
+ {k:'fondo',n:'Fondo',campo:'fondo',src:R_FONDOS,vb:'0 0 400 480'}];
+const $=s=>document.querySelector(s);
+let A=r_defecto(),cat='rostro',hist=[];
+try{const g=JSON.parse(localStorage.getItem('lh:retrato')||'null');if(g)A=Object.assign(A,g)}catch(e){}
+const nome=v=>typeof v==='string'?v:Array.isArray(v)?v[0]:v.n;
+function garda(){try{localStorage.setItem('lh:retrato',JSON.stringify(A))}catch(e){}}
+function cambia(f){hist.push(JSON.stringify(A));if(hist.length>40)hist.shift();f();garda();pinta()}
+function pintaPrev(){$('#prev').innerHTML=retratoSVG(A,{tex:1,slice:1})}
+function pintaTabs(){$('#tabs').innerHTML=CATS.map(c=>`<button data-cat="${c.k}" class="${c.k===cat?'on':''}" aria-pressed="${c.k===cat}">${c.n}</button>`).join('')}
+function pintaPanel(){const c=CATS.find(x=>x.k===cat);let h='<div class="fila">';
+ for(const k of Object.keys(c.src)){let B,on;
+  if(c.multi){const set=new Set(A.extras);on=set.has(k);B=Object.assign({},A,{extras:[k]})}
+  else{on=A[c.campo]===k;B=Object.assign({},A,{[c.campo]:k})}
+  h+=`<button class="op ${on?'on':''}" data-op="${k}" aria-pressed="${on}"><span class="m">${retratoSVG(B,{vb:c.vb,slice:1,forzaOrellas:c.forza})}</span><small>${nome(c.src[k])}</small></button>`}
+ h+='</div>';
+ for(const[campo,et,lista]of(c.cores||[]))h+=`<div class="cores"><em>${et}</em>${lista.map(x=>`<button class="cor ${A[campo]===x?'on':''}" data-cor="${campo}" data-v="${x}" style="background:${x}" aria-label="${et} ${x}"></button>`).join('')}</div>`;
+ $('#panel').classList.toggle('dous',(c.cores||[]).length>1);$('#panel').innerHTML=h;const s=$('#panel .op.on');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest',inline:'center'})}
+function pinta(){pintaPrev();pintaPanel();$('#bDes').disabled=!hist.length}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;pintaTabs();pintaPanel();b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
+$('#panel').addEventListener('click',e=>{const o=e.target.closest('[data-op]'),c=e.target.closest('[data-cor]'),C=CATS.find(x=>x.k===cat);
+ if(o)cambia(()=>{if(C.multi){const s=new Set(A.extras);s.has(o.dataset.op)?s.delete(o.dataset.op):s.add(o.dataset.op);A.extras=[...s]}else A[C.campo]=o.dataset.op});
+ else if(c)cambia(()=>{A[c.dataset.cor]=c.dataset.v})});
+$('#bAzar').addEventListener('click',()=>cambia(()=>{A=r_azar()}));
+$('#bDes').addEventListener('click',()=>{if(!hist.length)return;A=JSON.parse(hist.pop());garda();pinta()});
+$('#bPng').addEventListener('click',()=>{const svg=retratoSVG(A,{tex:1,w:800,h:960}),im=new Image();
+ im.onload=()=>{const cv=document.createElement('canvas');cv.width=800;cv.height=960;cv.getContext('2d').drawImage(im,0,0,800,960);const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='retrato-heroe.png';document.body.appendChild(a);a.click();a.remove();$('#estado').textContent='Retrato gardado'};
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+pintaTabs();pinta();
+</script></body></html>
