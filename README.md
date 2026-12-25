@@ -17,12 +17,13 @@ Creador de follas de personaxe de rol (D&D 5e, Pathfinder 2e, A chamada de Cthul
 - Sen conexión funciona todo agás o visor de PDF e os códigos QR, que se cargan de Internet a primeira vez.
 - Regras e compendio baseados no SRD 5.2 de Wizards of the Coast (CC BY 4.0).
 
-## Arte e creador de retratos
-Todo o apartado gráfico está feito con código, sen imaxes que haxa que subir. Os retratos escúlpense en 3D e grávanse coma unha lámina: pel, pelo, barba, roupa e cores combínanse sempre ben. Ábrese tocando o retrato da folla ou directamente en `/?retrato`.
+## Arte e creador de heroes
+Todo o apartado gráfico está feito con código, sen imaxes que haxa que subir. Cada heroe é unha miniatura esculpida e pintada: o retrato e a figura enteira saen da mesma peza. Hai 15 especies, 12 profesións, 9 tipos de pel e tres acabados (miniatura pintada, cómic e gravado). Ábrese tocando o retrato ou a figura, ou directamente en `/?retrato`.
 
 - `src/pel.css`, `src/iconas.js`, `src/arte/`, `src/fontes/`: aspecto dos cinco temas.
-- `src/retrato/`: motor dos retratos e a súa interface.
+- `src/figura/`: escultor (`nucleo`), pintor, cabeza, pelo, extras, corpo con roupa, armas e peana, fondos, e a interface (`editor.js`).
 - `python3 src/montar.py` mete todo iso dentro de `index.html` (o único ficheiro que fai falta para usar a app).
+- Na nube só viaxan o retrato e a receita do heroe; a figura enteira refaise en cada aparello.
 
 Siluetas de [game-icons.net](https://game-icons.net) (CC BY 3.0). Tipografías EB Garamond, Cinzel e IM Fell (SIL OFL).
 
