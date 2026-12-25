@@ -17,5 +17,11 @@ Creador de follas de personaxe de rol (D&D 5e, Pathfinder 2e, A chamada de Cthul
 - Sen conexión funciona todo agás o visor de PDF e os códigos QR, que se cargan de Internet a primeira vez.
 - Regras e compendio baseados no SRD 5.2 de Wizards of the Coast (CC BY 4.0).
 
-## Creador de retratos novo (prototipo)
-`creador.html` é o prototipo do novo creador de retratos, debuxado con código (sen imaxes externas): todas as pezas comparten lenzo, encaixan sempre e pódense tinguir. Ábrese en `/creador`. O código está en `src/` (`retrato.js` é o motor de debuxo e leva a ficha de estilo; `ui.html` é a interface). Xa está integrado na folla: tocar o retrato → «Crear un retrato ilustrado». O paquete de pezas de ChatGPT xa non se descarga só (`"auto": false` en `packs/packs.json`); segue dispoñible en Pezas debuxadas → Paquetes.
+## Arte e creador de retratos
+Todo o apartado gráfico está feito con código, sen imaxes que haxa que subir. Os retratos escúlpense en 3D e grávanse coma unha lámina: pel, pelo, barba, roupa e cores combínanse sempre ben. Ábrese tocando o retrato da folla ou directamente en `/?retrato`.
+
+- `src/pel.css`, `src/iconas.js`, `src/arte/`, `src/fontes/`: aspecto dos cinco temas.
+- `src/retrato/`: motor dos retratos e a súa interface.
+- `python3 src/montar.py` mete todo iso dentro de `index.html` (o único ficheiro que fai falta para usar a app).
+
+Siluetas de [game-icons.net](https://game-icons.net) (CC BY 3.0). Tipografías EB Garamond, Cinzel e IM Fell (SIL OFL).
