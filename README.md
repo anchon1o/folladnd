@@ -25,3 +25,6 @@ Todo o apartado gráfico está feito con código, sen imaxes que haxa que subir.
 - `python3 src/montar.py` mete todo iso dentro de `index.html` (o único ficheiro que fai falta para usar a app).
 
 Siluetas de [game-icons.net](https://game-icons.net) (CC BY 3.0). Tipografías EB Garamond, Cinzel e IM Fell (SIL OFL).
+
+## Heroes, partidas e copia na nube
+O botón co nome do heroe abre o moble dos libros: **Heroes** (cambiar, duplicar, volver atrás, papeleira), **Partidas** (o grupo en directo) e **A salvo** (clave, QR e copia nun ficheiro). Código en `src/nube.js`, base de datos en `supabase-dnd.sql` e explicación en `INSTALAR-SUPABASE.md`.

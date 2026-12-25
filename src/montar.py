@@ -51,4 +51,5 @@ css+=f'body[data-theme="noite"]{{--s-baleiro:{st("none","#c9b8d8")};--s-tinta:{s
 bloque('PEL',f'<style>{f}:root{{{arte}{g}{marcas}}}\n{css}</style>','</head>')
 bloque('MOTOR','<script id="rtMotor" type="text/plain">'+'\n'.join((R/'retrato'/(n+'.js')).read_text() for n in['nucleo','render','figura','pelo','corpo','fondo'])+'</script>','<script>')
 bloque('TALLER','<script>\n'+(R/'retrato/editor.js').read_text()+(R/'iconas.js').read_text().replace('/*SILUETAS*/',json.dumps({k:ic[k] for k in['dice-twenty-faces-twenty','visored-helm','crossed-swords','spell-book','knapsack','quill-ink','crown']}))+'</script>','</body>')
+bloque('NUBE','<script>\n'+(R/'nube.js').read_text()+'</script>','</body>')
 IDX.write_text(h);print('index.html',len(h)//1024,'KB')
