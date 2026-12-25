@@ -17,7 +17,7 @@ create table if not exists public.dnd_versions(
 create table if not exists public.dnd_partidas(
   codigo text primary key, nome text not null default '', escudo int not null default 0,
   master uuid not null references public.dnd_libros(id) on delete cascade,
-  estado jsonb not null default '{}', grupo jsonb not null default '{}',
+  estado jsonb not null default '{}', grupo jsonb not null default '{}', segredo jsonb not null default '{}',
   rev bigint not null default 1, creado timestamptz not null default now(), actualizado timestamptz not null default now());
 create index if not exists dnd_partidas_master on public.dnd_partidas(master);
 create table if not exists public.dnd_asentos(
@@ -161,17 +161,18 @@ begin
   select * into p from public.dnd_partidas where codigo=upper(trim(p_codigo));
   if p.codigo is null or not public.dnd__dentro(v,p.codigo) then raise exception 'sen_partida'; end if;
   if p.rev=p_rev then return jsonb_build_object('igual',true); end if;
-  return jsonb_build_object('codigo',p.codigo,'nome',p.nome,'escudo',p.escudo,'master',p.master=v,'estado',p.estado,'grupo',p.grupo,'rev',p.rev,
+  return jsonb_build_object('codigo',p.codigo,'nome',p.nome,'escudo',p.escudo,'master',p.master=v,'estado',p.estado,'grupo',p.grupo,'rev',p.rev,'segredo',case when p.master=v then p.segredo end,
    'heroes',(select coalesce(jsonb_agg(jsonb_build_object('libro',libro,'folla',folla,'meu',libro=v,'r',resumo,'t',actualizado) order by resumo->>'n'),'[]') from public.dnd_asentos where partida=p.codigo),
-   'tiradas',(select coalesce(jsonb_agg(jsonb_build_object('q',quen,'x',que,'t',feito) order by id desc),'[]') from (select * from public.dnd_tiradas where partida=p.codigo order by id desc limit 25) z));
+   'tiradas',(select coalesce(jsonb_agg(jsonb_build_object('i',id,'q',quen,'x',que,'t',feito) order by id desc),'[]') from (select * from public.dnd_tiradas where partida=p.codigo order by id desc limit 25) z));
 end $$;
-create or replace function public.dnd_partida_garda(p_clave text,p_codigo text,p_grupo jsonb default null,p_estado jsonb default null,p_nome text default null,p_escudo int default null) returns boolean language plpgsql security definer set search_path='' as $$
+create or replace function public.dnd_partida_garda(p_clave text,p_codigo text,p_grupo jsonb default null,p_estado jsonb default null,p_nome text default null,p_escudo int default null,p_segredo jsonb default null) returns boolean language plpgsql security definer set search_path='' as $$
 declare v uuid:=public.dnd__libro(p_clave); m boolean:=exists(select 1 from public.dnd_partidas where codigo=p_codigo and master=v);
 begin
   if not public.dnd__dentro(v,p_codigo) then raise exception 'sen_partida'; end if;
-  if length(coalesce(p_grupo,'{}')::text)>120000 or length(coalesce(p_estado,'{}')::text)>120000 then raise exception 'folla_grande'; end if;
+  if length(coalesce(p_grupo,'{}')::text)>120000 or length(coalesce(p_estado,'{}')::text)>120000 or length(coalesce(p_segredo,'{}')::text)>200000 then raise exception 'folla_grande'; end if;
   update public.dnd_partidas set grupo=case when jsonb_typeof(p_grupo)='object' then grupo||p_grupo else grupo end,
     estado=case when m and p_estado is not null then p_estado else estado end,
+    segredo=case when m and jsonb_typeof(p_segredo)='object' then p_segredo else segredo end,
     nome=case when m and p_nome is not null then left(p_nome,60) else nome end,
     escudo=case when m and p_escudo is not null then p_escudo else escudo end,
     rev=rev+1,actualizado=now() where codigo=p_codigo and length((grupo||coalesce(p_grupo,'{}'))::text)<240000;
