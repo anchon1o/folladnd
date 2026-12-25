@@ -94,7 +94,7 @@ let rtModo='corpo',rtXiro=-.25,rtGrupo='quen';const XIRO0=-.25;
 function openRetrato(){const v=S.retrato&&JSON.parse(JSON.stringify(S.retrato));RA=v?Object.assign({},RT_BASE,v):rtSuxire();if(v&&!v.v){const e=rtEspFolla(),o=rtOfiFolla(),pel=v.pel;if((v.extras||[]).includes('cornos')){RA.cornos='curvos';RA.extras=v.extras.filter(x=>x!=='cornos')}if(o)rtOficio(RA,o);if(e)rtEspecie(RA,e);if(!e||/^(humano|elfo|medioelfo|anano|mediano|gnomo)$/.test(e))RA.pel=pel;RA.v=2}rtHist=[];rtCat='especie';rtGrupo='quen';rtXiro=RA.xiro??XIRO0;rtPonModo('corpo',true);openModal('rtModal');$('#rtQuitar').hidden=!S.portrait;rtTabs();rtPinta(true)}
 const rtPon=(cv,im)=>{cv.width=im.width;cv.height=im.height;cv.getContext('2d').putImageData(im,0,0)};
 /* vista grande: primeiro un bosquexo rápido e despois a peza fina */
-const rtTam=()=>rtModo==='corpo'?[[280,420,{modo:'corpo',xiro:rtXiro,lod:.5}],[760,1140,{modo:'corpo',xiro:rtXiro,lod:1.15}]]:[[300,360,{lod:.55,buril:34}],[750,900,{lod:1.1}]];
+const rtTam=()=>rtModo==='corpo'?[[280,420,{modo:'corpo',xiro:rtXiro,lod:.5,ss:1}],[560,840,{modo:'corpo',xiro:rtXiro,lod:1.15}]]:[[300,360,{lod:.55,buril:34,ss:1}],[560,672,{lod:1.1}]];
 async function rtVista(soBosquexo){const v=++rtVez,cv=$('#rtLenzo'),A=JSON.parse(JSON.stringify(RA)),[a,b]=rtTam();$('#rtPrev').classList.add('traballa');
  const im=await Taller.pide(0,A,...a,true);if(v!==rtVez)return;rtPon(cv,im);if(soBosquexo)return;
  const f=await Taller.pide(0,A,...b,true);if(v!==rtVez)return;rtPon(cv,f);$('#rtPrev').classList.remove('traballa')}
@@ -131,14 +131,14 @@ $('#rtDes').addEventListener('click',()=>{if(rtHist.length){RA=JSON.parse(rtHist
 $('#rtFoto').addEventListener('click',()=>{$('#rtModal').classList.remove('open');$('#portraitFile').click()});
 $('#rtQuitar').addEventListener('click',()=>{S.portrait='';S.avatar=null;S.retrato=null;renderPortrait();figuraPinta();save();$('#rtModal').classList.remove('open');toast('Retrato quitado')});
 $('#rtUsar').addEventListener('click',async()=>{const b=$('#rtUsar'),A=JSON.parse(JSON.stringify(RA));b.disabled=true;b.textContent='Estampando…';++rtVez;
- try{const im=await Taller.pide(0,A,1100,1320,{lod:1.35,sn:620},true),c=document.createElement('canvas');rtPon(c,im);const d=document.createElement('canvas');d.width=600;d.height=720;const g=d.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,600,720);
+ try{const im=await Taller.pide(0,A,1200,1440,{lod:1.35,sn:620,ss:1},true),c=document.createElement('canvas');rtPon(c,im);const d=document.createElement('canvas');d.width=600;d.height=720;const g=d.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,600,720);
   A.v=2;S.retrato=A;S.avatar=null;S.portrait=d.toDataURL('image/jpeg',.9);S.portraitFit='cover';renderPortrait();save();$('#rtModal').classList.remove('open');toast('Heroe gardado');figuraPinta()}
  finally{b.disabled=false;b.innerHTML='Usar<span class="rt-mais">este heroe</span>'}});
 
 /* ---------- a figura enteira na folla: refaise en cada aparello a partir da receita, non se sube ---------- */
 let figVez=0;const figK=A=>JSON.stringify(Object.keys(A).sort().map(k=>[k,A[k]]));
 async function figuraUrl(id,A,W=640){const k='figura:'+id,h=W+figK(A);try{const c=await BIG.get(k);if(c&&c.h===h)return c.u}catch(e){}
- const im=await Taller.pide(1,A,W*1.5,W*2.25,{modo:'corpo',xiro:A.xiro??XIRO0,lod:1.2,sn:900}),c=document.createElement('canvas');rtPon(c,im);const d=document.createElement('canvas');d.width=W;d.height=W*1.5;const g=d.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,d.width,d.height);const u=d.toDataURL('image/jpeg',.9);try{BIG.set(k,{h,u})}catch(e){}return u}
+ const im=await Taller.pide(1,A,W*2,W*3,{modo:'corpo',xiro:A.xiro??XIRO0,lod:1.2,sn:900,ss:1}),c=document.createElement('canvas');rtPon(c,im);const d=document.createElement('canvas');d.width=W;d.height=W*1.5;const g=d.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,d.width,d.height);const u=d.toDataURL('image/jpeg',.9);try{BIG.set(k,{h,u})}catch(e){}return u}
 async function figuraPinta(){const b=$('#figuraBox');if(!b)return;const v=++figVez,A=S.retrato&&S.retrato.v?JSON.parse(JSON.stringify(S.retrato)):null,id=S.id;b.classList.toggle('sen',!A);$('#figuraGarda').hidden=!A;if(!A){$('#figuraImg').removeAttribute('src');return}
  const u=await figuraUrl(id,A);if(v===figVez)$('#figuraImg').src=u}
 $('#figuraBox').addEventListener('click',()=>openRetrato());

@@ -55,7 +55,7 @@ function pinta(ps,W,H,cam,fondo,o={}){
   if(!i){fondo(x/W,y/H,c);let[r,g,b]=c;for(const l of luces){const dx=x-l.x,dy=y-l.y,q=exp(-(dx*dx+dy*dy)/(l.r*l.r))*.62*l.k;r+=l.c[0]*q;g+=l.c[1]*q;b+=l.c[2]*q}out[k*4]=r*255;out[k*4+1]=g*255;out[k*4+2]=b*255;out[k*4+3]=255;continue}
   const p=ps[i-1],Z=z[k],q=cam.S*cam.f/(cam.f-Z),X=(x+.5-W/2)/q+cam.cx,Y=-(y+.5-H/2)/q+cam.cy;
   let a=nx[k],b=ny[k],d=nz[k];const g0=p.G,R=g0.r,wx=(X-g0.t[0])/g0.s,wy=(Y-g0.t[1])/g0.s,wz=(Z-g0.t[2])/g0.s;
-  aux.nx=a;aux.ny=b;aux.nz=d;aux.X=R[0]*wx+R[3]*wy+R[6]*wz;aux.Y=R[1]*wx+R[4]*wy+R[7]*wz;aux.Z=R[2]*wx+R[5]*wy+R[8]*wz;aux.lx=R[0]*a+R[3]*b+R[6]*d;aux.ly=R[1]*a+R[4]*b+R[7]*d;aux.lz=R[2]*a+R[5]*b+R[8]*d;
+  aux.nx=a;aux.ny=b;aux.nz=d;aux.X=R[0]*wx+R[3]*wy+R[6]*wz;aux.Y=R[1]*wx+R[4]*wy+R[7]*wz;aux.Z=R[2]*wx+R[5]*wy+R[8]*wz;if(p.volve)p.volve(aux);aux.lx=R[0]*a+R[3]*b+R[6]*d;aux.ly=R[1]*a+R[4]*b+R[7]*d;aux.lz=R[2]*a+R[5]*b+R[8]*d;
   aux.u=B.u[k];aux.v=B.v[k];aux.spec=0;aux.tex=0;aux.ramp=null;aux.ink=0;aux.pw=40;aux.sc=null;aux.sss=0;aux.luz=0;aux.fio=p.fio??1;aux.hatch=1;aux.un=0;aux.esc=esc;
   p.mat(aux,p);a=aux.nx;b=aux.ny;d=aux.nz;let l=1/(sqrt(a*a+b*b+d*d)||1);a*=l;b*=l;d*=l;
   const RA=aux.ramp||p.ramp;if(aux.luz>=1){out[k*4]=RA[3][0]*255;out[k*4+1]=RA[3][1]*255;out[k*4+2]=RA[3][2]*255;out[k*4+3]=255;continue}

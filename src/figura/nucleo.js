@@ -24,19 +24,19 @@ const hypot3=(a,b,c)=>sqrt(a*a+b*b+c*c);
 /* ---------- a cabeza: campo de distancias parametrizado ---------- */
 function cabeza(F){
  const J=F.jaw,CH=F.chin,CY=F.chinY,CK=F.cheek,BR=F.brow,TW=F.temple;
- const N=F.nose,M=F.mouth,ex=.285,ey=.02;
+ const N=F.nose,M=F.mouth,ex=.285,ey=.02,SU=F.suave||0;
  return function(x0,y,z){
   const x=abs(x0),sg=x0<0?-1:1;
   let d=ell(x,y-.30,z+.16,.685*TW,.665,.82);                         // cranio
   d=smin(d,ell(x,y-.36,z-.28,.52*TW,.40,.42),.22);                 // fronte
   d=smin(d,ell(x,y+.20,z-.10,.555*mx(1,J,.6),.64,.56),.22);
-  d=smin(d,ell(x-(.28-.03*F.gaunt)*J,y+.37,z-.23+.05*F.gaunt,.215-.045*F.gaunt,.30,.275-.05*F.gaunt),.20-.06*F.gaunt);        // macizo facial
-  d=smin(d,cap(x,y,z,.44*J,-.42,-.02,CH*.9,CY+.13,.40,.15,.15),.16); // mandíbula
-  d=smin(d,cap(x,y,z,0,CY+.15,.42,CH,CY+.14,.40,.165,.13),.10);     // queixo
+  d=smin(d,ell(x-(.28-.03*F.gaunt)*J,y+.37,z-.23+.05*F.gaunt,.215-.045*F.gaunt,.30,.275-.05*F.gaunt),.27-.06*F.gaunt);        // macizo facial
+  d=smin(d,cap(x,y,z,.44*J,-.42,-.02,CH*.9,CY+.13,.40,.15,.15),.22); // mandíbula
+  d=smin(d,cap(x,y,z,0,CY+.15,.42,CH,CY+.14,.40,.165,.13),.19);     // queixo
   d=smin(d,ell(x-.365*CK,y+.13,z-.35,.17,.13,.20),.22);            // pómulo
   d=smin(d,cap(x,y,z,.05,.155,.665,.40,.175,.44,.055+.03*BR,.05+.02*BR),.10); // arco da cella
   d=smax(d,-ell(x-.29,y-.015,z-.70,.185,.125,.14),.12);            // conca
-  d=smin(d,ell(x-ex,y-ey,z-.445,.190,.182,.186),.045);              // pálpebras
+  d=smin(d,ell(x-ex,y-ey,z-.445,.192,.184,.188),.06);              // pálpebras
   
   // nariz
   const nl=N.len,nt=-.27-nl,nz=.865+N.out;
@@ -44,6 +44,7 @@ function cabeza(F){
   d=smin(d,ell(x,y-nt,z-nz+.02,.088*N.w,.078,.095),.07);
   d=smin(d,ell(x-.105*N.w,y-nt+.018,z-nz+.125,.062*N.w,.058,.088),.045);
   d=smax(d,-ell(x-.052*N.w,y-nt+.072,z-nz+.06,.032*N.w,.024,.05),.025);
+  if(SU)d=smin(d,ell(x,y-CY-.17,z-.45,.125,.10,.135),.14);
   // boca
   const my=M.y,smile=M.sl*(x*x)*5+ (sg>0?M.asym:0)*x*x*5, yy=y-my-smile;
   d=smin(d,ell(x,y-my-.01,z-.44,.30,.21,.235),.12);
@@ -51,8 +52,8 @@ function cabeza(F){
   const lw=M.w,zl=.655-x*x*.95;
   d=smin(d,ell(x-.05,yy-.026,z-zl+.01,lw*.72,.030+M.ut,.050),.035);
   d=smin(d,ell(x,yy+.052,z-zl+.012,lw*.66,.036+M.lt,.056),.04);
-  d=smax(d,-(max(abs(yy-.002+.006*cos(x*22))-.006,x-lw*1.06)+max(0,.60-z)),.022);
-  d=smax(d,-ell(x,yy+.155,z-.70,.13,.035,.06),.05);
+  d=smax(d,-(max(abs(yy-.002+.006*cos(x*22))+.012,x-lw*1.02)+max(0,.60-z)),.055);
+  d=smax(d,-ell(x,yy+.155,z-.70,.13,.035,.06),mx(.05,.02,SU));
   if(F.age>0){ // pregamentos
    const fold=cap(x,y,z,.135,-.27,.70,.265,my+.01,.575,.012,.016);d=smax(d,-fold,.05*F.age+.01);
    d=smax(d,-cap(x,y,z,.16,-.115,.60,.34,-.15,.505,.004,.006),.045*F.age+.005);
@@ -85,21 +86,21 @@ function superf(fn,nu,nv,pechada){
  let q=0;for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;m.I[q++]=a;m.I[q++]=b;m.I[q++]=d;m.I[q++]=a;m.I[q++]=d;m.I[q++]=c}
  m.nv=k;m.ni=q;return m}
 /* mechas: cintas avultadas que se afian na punta */
-class Mechas{constructor(cap){this.R=5;this.m=Malla(cap*5,cap*4*6);this.cap=cap}
- /* pts: [[x,y,z],…]; fóra(p): normal cara a fóra; w ancho, h grosor, perfil */
- bota(pts,out,w,h,seed,perf){const n=pts.length,m=this.m;if(n<3||m.nv+n*5>this.cap*5)return;const b0=m.nv;
+class Mechas{constructor(cap,R=5){this.R=R;this.m=Malla(cap*R,cap*(R-1)*6);this.cap=cap}
+ /* pts: [[x,y,z],…]; fóra(p): normal cara a fóra; w ancho, h grosor, perfil. R alto = guedella esculpida con regos */
+ bota(pts,out,w,h,seed,perf){const n=pts.length,m=this.m,R=this.R,gu=R>5;if(n<3||m.nv+n*R>this.cap*R)return;const b0=m.nv;let so=null;
   for(let i=0;i<n;i++){const v=i/(n-1),a=pts[max(0,i-1)],b=pts[min(n-1,i+1)],t=norm([b[0]-a[0],b[1]-a[1],b[2]-a[2]]);
-   let o=typeof out==='function'?out(pts[i],i):out;const dt=o[0]*t[0]+o[1]*t[1]+o[2]*t[2];o=norm([o[0]-t[0]*dt,o[1]-t[1]*dt,o[2]-t[2]*dt]);const s=cr(t,o);
+   let o=typeof out==='function'?out(pts[i],i):out;const dt=o[0]*t[0]+o[1]*t[1]+o[2]*t[2];o=norm([o[0]-t[0]*dt,o[1]-t[1]*dt,o[2]-t[2]*dt]);if(so){o=norm([o[0]+so[0]*.6,o[1]+so[1]*.6,o[2]+so[2]*.6])}so=o;const s=cr(t,o);
    const W=w*(perf?perf(v):(v<.18?mx(.55,1,v/.18):pow(1-(v-.18)/.82,.62))),Hh=h*(W/w+.0001);
-   for(let j=0;j<5;j++){const an=(j/4-.5)*PI*.98,sa=sin(an),ca=cos(an),k=m.nv++;
-    m.P[k*3]=pts[i][0]+s[0]*W*sa+o[0]*Hh*ca;m.P[k*3+1]=pts[i][1]+s[1]*W*sa+o[1]*Hh*ca;m.P[k*3+2]=pts[i][2]+s[2]*W*sa+o[2]*Hh*ca;
-    const K=this.pl??.42,nx=norm([s[0]*sa*K+o[0],s[1]*sa*K+o[1],s[2]*sa*K+o[2]]);m.N[k*3]=nx[0];m.N[k*3+1]=nx[1];m.N[k*3+2]=nx[2];m.U[k*2]=seed*10+j/4;m.U[k*2+1]=v}}
-  for(let i=0;i<n-1;i++)for(let j=0;j<4;j++){const a=b0+i*5+j;m.I[m.ni++]=a;m.I[m.ni++]=a+1;m.I[m.ni++]=a+6;m.I[m.ni++]=a;m.I[m.ni++]=a+6;m.I[m.ni++]=a+5}}
+   for(let j=0;j<R;j++){const q=j/(R-1),an=(q-.5)*PI*(gu?1.25:.98),sa=sin(an),ca=cos(an),k=m.nv++,re=gu?1+.09*sin(q*17+seed*1.7+v*2)*(1-abs(q-.5)*1.4):1;
+    m.P[k*3]=pts[i][0]+s[0]*W*sa+o[0]*Hh*ca*re;m.P[k*3+1]=pts[i][1]+s[1]*W*sa+o[1]*Hh*ca*re;m.P[k*3+2]=pts[i][2]+s[2]*W*sa+o[2]*Hh*ca*re;
+    const K=this.pl??(gu?.85:.42),nx=norm([s[0]*sa*K+o[0]*(gu?max(ca,.15):1),s[1]*sa*K+o[1]*(gu?max(ca,.15):1),s[2]*sa*K+o[2]*(gu?max(ca,.15):1)]);m.N[k*3]=nx[0];m.N[k*3+1]=nx[1];m.N[k*3+2]=nx[2];m.U[k*2]=seed*10+q;m.U[k*2+1]=v}}
+  for(let i=0;i<n-1;i++)for(let j=0;j<R-1;j++){const a=b0+i*R+j;m.I[m.ni++]=a;m.I[m.ni++]=a+1;m.I[m.ni++]=a+R+1;m.I[m.ni++]=a;m.I[m.ni++]=a+R+1;m.I[m.ni++]=a+R}}
 }
 /* cabezas de besta: fuciño, mandíbula e arcos; ollos no mesmo sitio cás humanas */
 function besta(F){const T=F.besta,L=T.longo,W=T.ancho,H=T.alto,B=F.brow;
  return function(x0,y,z){const x=abs(x0);
-  let d=ell(x,y-.26,z+.18,.66*F.temple,.60,.80);
+  let d=T.gato?ell(x,y-.26,z+.18,.66*F.temple,.60,.80):smin(ell(x,y-.20,z+.22,.60*F.temple,.50,.80),ell(x,y-.10,z+.62,.40,.40,.52),.25);
   d=smin(d,ell(x,y+.16,z-.02,.60*T.meixela,.58,.56),.25);
   d=smin(d,cap(x,y,z,0,-.12,.40,0,T.y,.62+L,.34*W,.225*W*T.punta),.18);        // fuciño
   d=smin(d,cap(x,y,z,.05,T.y-.16*H,.30,.02,T.y-.20*H,.50+L*.92,.26*W,.165*W),.09); // mandíbula
@@ -108,6 +109,7 @@ function besta(F){const T=F.besta,L=T.longo,W=T.ancho,H=T.alto,B=F.brow;
   d=smax(d,-ell(x-.31,y-.02,z-.70,.18,.12,.16),.12);
   d=smin(d,ell(x-.285,y-.02,z-.445,.190,.182,.186),.05);
   if(T.gato){d=smin(d,ell(x-.105,y+.36,z-.66,.135,.105,.15),.06);d=smin(d,ell(x,y+.245,z-.80,.075,.045,.05),.04);d=smin(d,cap(x,y,z,0,.18,.62,0,-.18,.76,.085,.075),.10)}
+  if(!T.gato)d=smin(d,cap(x,y,z,.24,.40,.44,.40,.52,-.34,.085,.05),.12);
   if(T.crista)d=smin(d,cap(x,y,z,.20*W,-.02,.55,.13*W,T.y+.13,.55+L,.055,.045),.06); // cristas do fuciño
   const yb=T.y-.10*H-.10*max(0,z-.5)*T.curva+.05*x*x*8;                          // linha da boca
   if(!T.gato)d=smax(d,-(max(abs(y-yb)-.012,.34-z)),.035);

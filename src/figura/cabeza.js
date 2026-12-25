@@ -19,12 +19,12 @@ const EX=.285,EY=.02;
 const ESPECIES={
  humano:{},elfo:{per:1.08,om:.90,gros:.84,cab:.84},medioelfo:{per:1.03,om:.95,gros:.93,cab:.86},
  anano:{per:.60,tor:.90,om:1.17,cad:1.16,gros:1.28,cab:1.02},mediano:{per:.64,tor:.76,om:.80,cad:.92,gros:.90,cab:.93,descalzo:1},gnomo:{per:.56,tor:.70,om:.76,cad:.86,gros:.82,cab:1.0},
- draconato:{per:1.03,tor:1.07,om:1.16,cad:1.05,gros:1.18,cab:1.06,cola:'dragon',garras:1,besta:{longo:.40,ancho:1,alto:1,y:-.24,punta:.95,meixela:1,crista:1,curva:.5}},
+ draconato:{per:1.03,tor:1.07,om:1.16,cad:1.05,gros:1.18,cab:1.18,cola:'dragon',garras:1,besta:{longo:.40,ancho:1,alto:1,y:-.24,punta:.95,meixela:1,crista:1,curva:.5}},
  tiflin:{per:1.03,om:.96,gros:.94,cab:.87,cola:'demo'},aasimar:{per:1.04,om:1,cab:.87},
  goliat:{per:1.14,tor:1.10,om:1.24,cad:1.12,gros:1.26,cab:.82},orco:{per:1.00,tor:1.06,om:1.24,cad:1.10,gros:1.28,cab:.93,cheo:.16},
  trasno:{per:.56,tor:.70,om:.76,cad:.84,gros:.76,cab:1.08,cheo:.10,garras:1},
- felido:{per:1.04,om:.95,gros:.95,cab:1.0,cola:'felina',garras:1,besta:{gato:1,longo:-.06,ancho:.86,alto:.9,y:-.36,punta:.80,meixela:1.02,curva:0}},
- lagarto:{per:.98,tor:1.04,om:1.05,gros:1.08,cab:1.04,cola:'dragon',garras:1,cheo:.10,besta:{longo:.62,ancho:.82,alto:.82,y:-.20,punta:.80,meixela:.90,curva:.2}},
+ felido:{per:1.04,om:.95,gros:.95,cab:1.06,cola:'felina',garras:1,besta:{gato:1,longo:-.06,ancho:.86,alto:.9,y:-.36,punta:.80,meixela:1.02,curva:0}},
+ lagarto:{per:.98,tor:1.04,om:1.05,gros:1.08,cab:1.15,cola:'dragon',garras:1,cheo:.10,besta:{longo:.62,ancho:.82,alto:.82,y:-.20,punta:.80,meixela:.90,curva:.2}},
  automata:{per:1.03,tor:1.04,om:1.14,cad:1.02,gros:1.12,cab:.88}};
 /* ---------- tipos de pel: valen para a cabeza e para o corpo ---------- */
 const ramPel=c=>{const k=mx(1,.90,ss(.6,.9,(c[0]+c[1]+c[2])/3)),b=c.map(v=>v*k);return[[b[0]*.36,b[1]*.24,b[2]*.27],[b[0]*.76,b[1]*.58,b[2]*.56],b,[mx(b[0],1,.42),mx(b[1],.97,.40),mx(b[2],.86,.36)]]};
@@ -45,10 +45,16 @@ function tipoPel(T,pel,seg,A){const R=ramPel(pel),R2=ramPel(seg),osc=ramPel(pel.
 
 /* materiais */
 const M={
- pelo(a,p){const s=floor(a.u/10),u=a.u-s*10,g=noi(u*5+s*3.1,a.v*1.1+s*7)-.5,g2=abs(((u*3.2+noi(s,a.v*2)*.6)%1)-.5);a.nx+=g*.5;a.tex=g*.10-ss(.10,.0,g2)*.12-ss(.62,1,abs(u-.5)*2)*.16-(1-ss(0,.22,a.v))*.10+(noi(s*1.7,3)-.5)*.12;a.spec=p.br??.20;a.pw=13;a.sc=p.luz;a.hatch=.35;a.fio=1.1},
- tea(a,p){const[x,y]=plano(a);a.tex+=(fbm(x*2.2,y*2.2)-.5)*.13+(noi(x*34,y*34)-.5)*.035},
- coiro(a,p){const[x,y]=plano(a),g=fbm(x*9,y*9)-.5,h=noi(x*26,y*26)-.5;a.nx+=g*.35;a.ny+=h*.2;a.tex+=g*.20+h*.05;a.spec=.24;a.pw=15;a.sc=[1,.86,.68];a.fio=1.2},
- metal(a,p){const[x,y]=plano(a),g=fbm(x*2.6,y*2.6)-.5,h=noi(x*2,y*22)-.5;a.nx+=g*.12;const e=a.ny*.6+a.nx*-.35+a.nz*.25+g*.2;a.tex+=ss(.05,.42,e)*.26-ss(.17,0,abs(e))*.30+h*.05;a.spec=.75;a.pw=30;a.hatch=.55;a.fio=1.5},
+ pelo(a,p){const s=floor(a.u/10),u=a.u-s*10,fi=abs(((u*5.3+noi(s*2.3,a.v*1.6)*1.3)%1)-.5),on=noi(s,a.v*2.5)*.35,g=noi(u*7+s*3.1+on,a.v*.8+s*7)-.5,g2=noi(u*19+s*5.3+on*2,a.v*1.2)-.5,bo=abs(u-.5)*2;a.nx+=g*.55+g2*.22;a.ny+=g2*.12;a.tex=g*.20+g2*.13-ss(.16,.0,fi)*.15-ss(.70,1,bo)*.20-(1-ss(0,.30,a.v))*.13+a.v*a.v*.07+(noi(s*1.7,3)-.5)*.12;const br=ss(.20,.0,abs(a.v-.30-.05*sin(u*9+s)));a.tex+=br*.05;a.spec=(p.br??.20)*(1+br);a.pw=13;a.sc=p.luz;a.hatch=.35;a.fio=.9},
+ tea(a,p){const[x,y]=plano(a),k=a.esc>.45?1:.4;a.tex+=(fbm(x*2.2,y*2.2)-.5)*.14+(noi(x*34,y*34)-.5)*.03+(sin(x*88)*sin(y*88))*.022*k;a.fio=1.25},
+ /* cenefa bordada: s corre ao longo da banda, t cruza (0..1). Debuxa entrelazado con fío escuro */
+ cenefa(a,s,t){const x=((s%1)+1)%1,w1=.5+.30*sin(x*2*PI),w2=.5-.30*sin(x*2*PI),d=min(abs(t-w1),abs(t-w2)),pt=(x-.25)*(x-.25)*6+(t-.5)*(t-.5),p2=(x-.75)*(x-.75)*6+(t-.5)*(t-.5),b=min(t,1-t);a.tex+=ss(.13,.05,d)*.12-ss(.05,.13,d)*ss(.24,.13,d)*.26+(min(pt,p2)<.012?.20:0)-ss(.13,.07,b)*ss(.02,.07,b)*.30;a.spec=.45;a.pw=22;a.sc=[1,.86,.5]},
+ /* damasco: motivo floral repetido, só un chisco máis claro cá tea */
+ damasco(a,u,v,k=.10){const fi=floor(v),x=abs((((u+(fi%2)*.5)%1)+1)%1-.5),y=v-fi-.5,r=sqrt(x*x*1.6+y*y),an=atan2(y,x),pe=.30*(.55+.45*cos(an*4)),f=r<pe&&r>pe*.35||r<.05||abs(x-.5)+abs(y)<.07;if(f){a.tex+=k;a.spec=max(a.spec,.14)}},
+ /* gravado no metal: volutas escurecidas */
+ voluta(a,u,v){const x=((u%1)+1)%1-.5,y=((v%1)+1)%1-.5,r=sqrt(x*x+y*y),an=atan2(y,x),e=abs(((r*4.6-an/(2*PI))%1+1)%1-.5);if(r<.40)a.tex-=ss(.16,.05,e)*.24},
+ coiro(a,p){const[x,y]=plano(a),g=fbm(x*9,y*9)-.5,h=noi(x*26,y*26)-.5;a.nx+=g*.42;a.ny+=h*.24;const gr=abs(fbm(x*6+3,y*6)-.5);a.tex+=g*.22+h*.05-ss(.022,.0,gr)*.16;a.spec=.28;a.pw=15;a.sc=[1,.86,.68];a.fio=1.2},
+ metal(a,p){const[x,y]=plano(a),g=fbm(x*2.6,y*2.6)-.5,h=noi(x*2,y*22)-.5;a.nx+=g*.12;const e=a.ny*.6+a.nx*-.35+a.nz*.25+g*.2;a.tex+=ss(.05,.42,e)*.26-ss(.17,0,abs(e))*.30+h*.05-ss(.985,1,sin((x*.8+y*1.3)*9+noi(x*3,y*3)*14))*.12;a.spec=.75;a.pw=30;a.hatch=.55;a.fio=1.5},
  ouro(a,p){M.metal(a,p);a.sc=[1,.86,.5];a.hatch=.35},
  madeira(a,p){const g=noi(a.u*7,a.v*26)-.5,l=noi(a.X*22,a.Y*4)-.5;a.tex+=g*.18+l*.16;a.spec=.10;a.pw=14;a.fio=1.2},
  oso(a,p){a.tex=sin(a.v*70)*.10+(noi(a.u*8,a.v*30)-.5)*.16;a.spec=.35;a.pw=20},
@@ -56,8 +62,8 @@ const M={
 };
 const OURO=()=>rampla([.80,.58,.20],{hs:18}),FERRO=()=>rampla([.60,.62,.66],{hs:250});
 function cabezaH(A,lod,dcor,tocar){
- const EP=ESPECIES[A.especie]||ESPECIES.humano,BE=EP.besta;const ex=new Set(A.extras||[]),fo=FORMAS[A.forma]||FORMAS.oval,co=CORPOS[A.corpo]||CORPOS.medio,na=NARICES[A.nariz]||NARICES.recto,bo=BOCAS[A.boca]||BOCAS.neutra,fino=A.corpo==='delgado',o0=OLLOS[A.ollos]||OLLOS.amendoa,ko=1,ol=Object.assign({},o0,{w:o0.w*mx(1,ko,.6),up:o0.up*ko,lo:o0.lo*ko}),ce=CELLAS[A.cellas]||CELLAS.rectas,idade=A.idade==='vella'?1:A.idade==='madura'?.45:0;
- const F=Object.assign({},fo,{jaw:fo.jaw*(fino?.93:A.corpo==='forte'?1.03:1),chin:fo.chin*(fino?.82:1)},{brow:A.corpo==='forte'?1:A.corpo==='delgado'?.05:.55,age:idade,nose:na,mouth:Object.assign({y:-.535},bo,fino?{ut:bo.ut+.006,lt:bo.lt+.006}:{})});if(idade===1)F.gaunt+=.35;
+ const EP=ESPECIES[A.especie]||ESPECIES.humano,BE=EP.besta;const ex=new Set(A.extras||[]),fo=FORMAS[A.forma]||FORMAS.oval,co=CORPOS[A.corpo]||CORPOS.medio,na=NARICES[A.nariz]||NARICES.recto,bo=BOCAS[A.boca]||BOCAS.neutra,fino=A.corpo==='delgado',o0=OLLOS[A.ollos]||OLLOS.amendoa,ko=A.silueta==='curva'?1.16:1.06,ol=Object.assign({},o0,{w:o0.w*mx(1,ko,.6),up:o0.up*ko,lo:o0.lo*ko}),ce=CELLAS[A.cellas]||CELLAS.rectas,idade=A.idade==='vella'?1:A.idade==='madura'?.45:0;
+ const F=Object.assign({},fo,{jaw:fo.jaw*(fino?.93:A.corpo==='forte'?1.03:1),chin:fo.chin*(fino?.82:1)},{brow:A.corpo==='forte'?1:A.corpo==='delgado'?.05:.55,age:idade,nose:na,mouth:Object.assign({y:-.535},bo,fino?{ut:bo.ut+.006,lt:bo.lt+.006}:{})});if(idade===1)F.gaunt+=.35;const fem=A.silueta==='curva'&&!EP.besta;if(fem){F.suave=1;F.jaw*=.84;F.chin*=.70;F.chinY+=.015;F.brow=min(F.brow,.12);F.cheek*=1.02;F.gaunt*=.5;F.nose=Object.assign({},na,{w:na.w*.77,len:na.len-.025,out:na.out-.028});F.mouth.ut+=.007;F.mouth.lt+=.008;F.mouth.w*=.94}
  F.besta=BE;const f=BE?besta(F):cabeza(F),ps=[],pel=hex(A.pel),pr=ramPel(pel),TP=tipoPel(A.pelTipo||'lisa',pel,hex(A.pel2||A.pel),A),cp=hex(A.corPelo),crx=rampla(cp,{hs:20,lz:.20}),[ya,pi,ro]=Array.isArray(A.vira)&&!A._m?[A.vira[0],A.vira[1],0]:POSES[A.pose]||POSES.tres;
  const RH=rot(ya,pi,ro,[0,-.72,-.16]),RB=null;
  const pon=(m,mat,ramp,o)=>{const p=Object.assign({m,mat,ramp},o);ps.push(p);return p};
@@ -85,8 +91,8 @@ function cabezaH(A,lod,dcor,tocar){
    const sm=F.mouth.sl*x*x*5+(x>0?F.mouth.asym:0)*x*x*5,yy=y-my-sm,w=F.mouth.w*1.02,t=X/w;if(t<1){const k=1-t*t,arco=.052+F.mouth.ut*1.3,cup=arco*pow(k,.8)*(1-.22*exp(-X*X*900)),ba=-(.076+F.mouth.lt*1.5)*pow(k,.62);const q=min(cup-yy,yy-ba);if(q>-.008){const e=ss(-.008,.012,q);R=mestura(R,lr,e*(/metal|pedra|cortiza/.test(A.pelTipo)?.25:.80));if(yy<0){a.spec=.42;a.pw=26}a.sss=.7}const li=abs(yy-.002+.006*cos(X*22));a.ink=max(a.ink||0,ss(.010,.002,li)*.85*ss(1,.85,t))}else a.ink=0;
    // pálpebras: pestanas e pregue
    const d=ap(x,y),t2=(X-EX)/ew;a.ink=a.ink||0;
-   if(d>0&&d<.08&&abs(t2)<1.25){const yy2=y-EY-ol.ti*t2;const cima=yy2>0;if(cima){a.ink=max(a.ink,ss(.034+.016*t2,.012,d)*.96);const pr2=abs(d-.058-.008*t2);a.ink=max(a.ink,ss(.010,.001,pr2)*.30)}else a.ink=max(a.ink,ss(.016,.0,d)*.50*ss(-.7,.6,t2))}
-   if(t2>.85&&t2<1.32){const yl=y-EY-ol.ti*t2-(t2-1)*.05;a.ink=max(a.ink,ss(.010,.001,abs(yl))*ss(1.32,.95,t2)*.8)}
+   if(d>0&&d<.08&&abs(t2)<1.25){const yy2=y-EY-ol.ti*t2;const cima=yy2>0;if(cima){a.ink=max(a.ink,ss((fem?.046:.030)+(fem?.024:.012)*t2,.012,d)*.96);const pr2=abs(d-.058-.008*t2);a.ink=max(a.ink,ss(.010,.001,pr2)*.30)}else a.ink=max(a.ink,ss(.016,.0,d)*.50*ss(-.7,.6,t2))}
+   if(fem&&t2>.6&&t2<1.5){const yl=y-EY-ol.ti*t2-(t2-.8)*.16;a.ink=max(a.ink,ss(.020,.004,abs(yl))*ss(1.48,1.0,t2)*ss(.6,.8,t2))}else if(t2>.85&&t2<1.32){const yl=y-EY-ol.ti*t2-(t2-1)*.05;a.ink=max(a.ink,ss(.010,.001,abs(yl))*ss(1.32,.95,t2)*.8)}
    if(ex.has('pecas')){const n=noi(x*34+9,y*34),m=exp(-((X-.24)*(X-.24)*12+(y+.17)*(y+.17)*40));if(n>.72&&m>.2)a.tex-=ss(.72,.86,n)*m*.42}
    if(ex.has('pintura')){let b=0;for(let i=0;i<3;i++){const yl=-.13-i*.085-(X-.3)*.30;b=max(b,ss(.026,.016,abs(y-yl)+(noi(x*30,y*30)-.5)*.012)*ss(.13,.19,X)*ss(.56,.47,X))}const b2=ss(.030,.020,X)*ss(.17,.22,y)*ss(.62,.55,y);b=max(b,b2);if(b>0)R=mestura(R,rampla(pint),b*.86*(.8+.4*noi(x*18,y*50)))}
    if(ex.has('tatuaxe')&&x*(ya<=0?1:-1)>0){const u=X-.37,v=y+.02,r=sqrt(u*u+v*v),an=atan2(v,u);let b=ss(.012,.004,abs(r-.19-.02*sin(an*3)))*ss(.5,1.2,abs(an-1.4)+.3);const es=abs(((r*9+an/(2*PI)+4)%1)-.5);const u3=X-.44,v3=y+.30,r3=sqrt(u3*u3+v3*v3);b=max(b,(abs((((r3*13-atan2(v3,u3)/(2*PI))%1)+1)%1-.5)<.17&&r3<.135?1:0));if(b>0)R=mestura(R,tatu,b*.8)}
@@ -106,7 +112,7 @@ function cabezaH(A,lod,dcor,tocar){
    const d=-ap(q[0],q[1]),t=(abs(q[0])-EX)/ew,yy=q[1]-EY-ol.ti*t;if(yy>-ol.lo*.2){a.tex-=ss(.075,.0,d)*.50;a.ink=max(a.ink||0,ss(.010,.0,d)*.7)}a.tex-=ss(.6,1,abs(t))*.2;
    if(A.ollar==='luz'){a.ramp=io;a.luz=.85;a.ink=0;a.tex=.4}const lx=u+.034,ly=v-.036;if(lx*lx+ly*ly<.00042||(lx-.062)*(lx-.062)+(ly+.070)*(ly+.070)<.00009){a.ramp=[[1,1,1],[1,1,1],[1,1,1],[1,1,1]];a.ink=0;a.tex=1}},br,{R:RH,linha:0,senSombra:1})}
  /* --- cellas: peliños sobre o arco --- */
- if(!BE){const q=new Mechas(400);for(const s of[-1,1]){if(ex.has('parche')&&s===(ya<=0?-1:1))continue;for(let h=0;h<2;h++){const pts=[];for(let k=0;k<12;k++){const t=k/11,x=mx(.105,.500,t),y=.215+ce.a*sin(min(1,t*1.28)*PI*.62)+mx(ce.i,ce.o,ss(0,1,t))-h*ce.t*.30+h*t*ce.t*.2,z=sup(x,y),n=nor(x,y,z);pts.push([s*(x+n[0]*.010),y+n[1]*.010,z+n[2]*.010])}
+ if(!BE&&A.especie!=='automata'){const q=new Mechas(400);for(const s of[-1,1]){if(ex.has('parche')&&s===(ya<=0?-1:1))continue;for(let h=0;h<2;h++){const pts=[];for(let k=0;k<12;k++){const t=k/11,x=mx(.105,.500,t),y=.215+ce.a*sin(min(1,t*1.28)*PI*.62)+mx(ce.i,ce.o,ss(0,1,t))-h*ce.t*.30+h*t*ce.t*.2,z=sup(x,y),n=nor(x,y,z);pts.push([s*(x+n[0]*.010),y+n[1]*.010,z+n[2]*.010])}
    q.bota(pts,[s*.25,.1,1],ce.t*(h?.8:1),.030,s*3+h+20,v=>(v<.10?.62+v*3.8:v<.55?1:mx(1,.10,(v-.55)/.45)))}}
   const cc=cp.map((v,i)=>v*.62+pel[i]*.04);pon(q.m,M.pelo,rampla(cc,{hs:15}),{R:RH,luz:[.3,.25,.2],linha:.25,senSombra:1})}
  /* --- orellas --- */
