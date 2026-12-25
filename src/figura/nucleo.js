@@ -1,11 +1,11 @@
-/* ================= RETRATO ESCULPIDO · Libro de Heroes =================
-   ESTILO (ficha fixa): "gravado iluminado"
-   - A figura constrúese en volume (cabeza, pescozo, mechas, roupa) e ilumínase de verdade:
-     luz principal arriba-esquerda, contraluz fría á dereita, sombras proxectadas.
-   - Acabado: cor de acuarela + raiado de buril que segue o volume, só nas sombras.
-   - Sen contorno en cada peza: só tinta fina onde un volume tapa a outro.
-   - Tinta sepia #2a1a12. Sombras cara ao violeta-granate, luces cara ao amarelo.
-   Todo é código propio: nin imaxes nin librarías. */
+/* ================= HEROE ESCULPIDO · Libro de Heroes =================
+   ESTILO (ficha fixa): "miniatura pintada a man"
+   - Figura enteira en volume, proporción heroica (cabeza, mans e botas algo grandes), sobre peana.
+   - Luz principal arriba-esquerda cálida, contraluz fría á dereita, sombras proxectadas.
+   - Pintura: base, lavado escuro nos ocos, fío de luz nas arestas, brillo segundo o material.
+   - Pelo en mechas esculpidas, non en fíos. Sombras cara ao violeta, luces cara ao amarelo.
+   - Tres acabados sobre a mesma escultura: pintada, comic e gravado.
+   O retrato e o corpo enteiro saen da mesma figura. Todo é código propio. */
 const RE=(()=>{
 const {sin,cos,sqrt,abs,min,max,exp,PI,floor,pow,atan2,hypot}=Math;
 const cl=(x,a,b)=>x<a?a:x>b?b:x, ss=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x)}, mx=(a,b,t)=>a+(b-a)*t;
@@ -24,7 +24,7 @@ const hypot3=(a,b,c)=>sqrt(a*a+b*b+c*c);
 /* ---------- a cabeza: campo de distancias parametrizado ---------- */
 function cabeza(F){
  const J=F.jaw,CH=F.chin,CY=F.chinY,CK=F.cheek,BR=F.brow,TW=F.temple;
- const N=F.nose,M=F.mouth,ex=.265,ey=.02;
+ const N=F.nose,M=F.mouth,ex=.285,ey=.02;
  return function(x0,y,z){
   const x=abs(x0),sg=x0<0?-1:1;
   let d=ell(x,y-.30,z+.16,.685*TW,.665,.82);                         // cranio
@@ -35,8 +35,8 @@ function cabeza(F){
   d=smin(d,cap(x,y,z,0,CY+.15,.42,CH,CY+.14,.40,.165,.13),.10);     // queixo
   d=smin(d,ell(x-.365*CK,y+.13,z-.35,.17,.13,.20),.22);            // pómulo
   d=smin(d,cap(x,y,z,.05,.155,.665,.40,.175,.44,.055+.03*BR,.05+.02*BR),.10); // arco da cella
-  d=smax(d,-ell(x-.27,y-.015,z-.70,.165,.105,.14),.12);            // conca
-  d=smin(d,ell(x-ex,y-ey,z-.455,.165,.155,.165),.045);              // pálpebras
+  d=smax(d,-ell(x-.29,y-.015,z-.70,.185,.125,.14),.12);            // conca
+  d=smin(d,ell(x-ex,y-ey,z-.445,.190,.182,.186),.045);              // pálpebras
   
   // nariz
   const nl=N.len,nt=-.27-nl,nz=.865+N.out;
@@ -68,8 +68,8 @@ function mallaCabeza(f,nu,nv){
  const m=Malla((nu+1)*(nv+1),nu*nv*6),cy=-.08,cz=-.02;let k=0;
  for(let j=0;j<=nv;j++){const b=j/nv,la=mx(-1.42,1.5707,b);
   for(let i=0;i<=nu;i++){const t=i/nu*2-1,lo=PI*(t*.52+t*t*t*.48);
-   const dx=sin(lo)*cos(la),dy=sin(la),dz=cos(lo)*cos(la);let r=1.45;
-   for(let s=0;s<14;s++){const d=f(dx*r,cy+dy*r,cz+dz*r);r-=d*.92;if(d<.0012&&d>-.0012)break}
+   const dx=sin(lo)*cos(la),dy=sin(la),dz=cos(lo)*cos(la);let r=1.95;
+   for(let s=0;s<20;s++){const d=f(dx*r,cy+dy*r,cz+dz*r);r-=d*.88;if(d<.0012&&d>-.0012)break}
    const x=dx*r,y=cy+dy*r,z=cz+dz*r,e=.0035;
    const a=f(x+e,y-e,z-e),b1=f(x-e,y-e,z+e),c=f(x-e,y+e,z-e),d=f(x+e,y+e,z+e);
    const n=norm([a-b1-c+d,-a-b1+c+d,-a+b1-c+d]);
@@ -96,5 +96,35 @@ class Mechas{constructor(cap){this.R=5;this.m=Malla(cap*5,cap*4*6);this.cap=cap}
     const K=this.pl??.42,nx=norm([s[0]*sa*K+o[0],s[1]*sa*K+o[1],s[2]*sa*K+o[2]]);m.N[k*3]=nx[0];m.N[k*3+1]=nx[1];m.N[k*3+2]=nx[2];m.U[k*2]=seed*10+j/4;m.U[k*2+1]=v}}
   for(let i=0;i<n-1;i++)for(let j=0;j<4;j++){const a=b0+i*5+j;m.I[m.ni++]=a;m.I[m.ni++]=a+1;m.I[m.ni++]=a+6;m.I[m.ni++]=a;m.I[m.ni++]=a+6;m.I[m.ni++]=a+5}}
 }
-return{sin,cos,sqrt,abs,min,max,exp,PI,floor,pow,atan2,cl,ss,mx,smin,smax,rng,noi,fbm,hex,ell,cap,hypot3,cabeza,mallaCabeza,superf,Mechas,Malla,norm,cr}
+/* cabezas de besta: fuciño, mandíbula e arcos; ollos no mesmo sitio cás humanas */
+function besta(F){const T=F.besta,L=T.longo,W=T.ancho,H=T.alto,B=F.brow;
+ return function(x0,y,z){const x=abs(x0);
+  let d=ell(x,y-.26,z+.18,.66*F.temple,.60,.80);
+  d=smin(d,ell(x,y+.16,z-.02,.60*T.meixela,.58,.56),.25);
+  d=smin(d,cap(x,y,z,0,-.12,.40,0,T.y,.62+L,.34*W,.225*W*T.punta),.18);        // fuciño
+  d=smin(d,cap(x,y,z,.05,T.y-.16*H,.30,.02,T.y-.20*H,.50+L*.92,.26*W,.165*W),.09); // mandíbula
+  d=smin(d,cap(x,y,z,.42,-.40,.0,.12,-.46,.40,.20,.16),.18);
+  d=smin(d,cap(x,y,z,.06,.22,.60,.46,.26,.34,.075+.03*B,.085+.02*B),.10);       // arco
+  d=smax(d,-ell(x-.31,y-.02,z-.70,.18,.12,.16),.12);
+  d=smin(d,ell(x-.285,y-.02,z-.445,.190,.182,.186),.05);
+  if(T.gato){d=smin(d,ell(x-.105,y+.36,z-.66,.135,.105,.15),.06);d=smin(d,ell(x,y+.245,z-.80,.075,.045,.05),.04);d=smin(d,cap(x,y,z,0,.18,.62,0,-.18,.76,.085,.075),.10)}
+  if(T.crista)d=smin(d,cap(x,y,z,.20*W,-.02,.55,.13*W,T.y+.13,.55+L,.055,.045),.06); // cristas do fuciño
+  const yb=T.y-.10*H-.10*max(0,z-.5)*T.curva+.05*x*x*8;                          // linha da boca
+  if(!T.gato)d=smax(d,-(max(abs(y-yb)-.012,.34-z)),.035);
+  if(!T.gato)d=smax(d,-ell(x-.085*W,y-T.y-.09,z-.80-L+.02,.035,.028,.05),.03);              // narices
+  return d}}
+/* malla dun campo calquera (surface nets con bloques) */
+function tecer(f,b,h){const nx=Math.ceil((b[3]-b[0])/h)+2,ny=Math.ceil((b[4]-b[1])/h)+2,nz=Math.ceil((b[5]-b[2])/h)+2,V=new Float32Array(nx*ny*nz).fill(1),sy=nx,sz=nx*ny,Q=4,R=Q*h*1.35;
+ for(let k=0;k<nz;k+=Q)for(let j=0;j<ny;j+=Q)for(let i=0;i<nx;i+=Q){const d=f(b[0]+(i+1.5)*h,b[1]+(j+1.5)*h,b[2]+(k+1.5)*h);if(d>R)continue;const ch=d<-R;
+  for(let c=k;c<min(nz,k+Q);c++)for(let e=j;e<min(ny,j+Q);e++)for(let a=i;a<min(nx,i+Q);a++)V[a+e*sy+c*sz]=ch?-1:f(b[0]+a*h,b[1]+e*h,b[2]+c*h)}
+ const ix=new Int32Array(nx*ny*nz).fill(-1),P=[],I=[];let n=0;
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const o=i+j*sy+k*sz;let m=0;for(let c=0;c<8;c++)if(V[o+(c&1)+(c>>1&1)*sy+(c>>2)*sz]<0)m|=1<<c;if(m===0||m===255)continue;
+  let x=0,y=0,z=0,q=0;for(let c=0;c<8;c++)for(let t=0;t<3;t++){const e=c^(1<<t);if(e<c)continue;const A=m>>c&1,B=m>>e&1;if(A===B)continue;const va=V[o+(c&1)+(c>>1&1)*sy+(c>>2)*sz],vb=V[o+(e&1)+(e>>1&1)*sy+(e>>2)*sz],w=va/(va-vb);x+=mx(c&1,e&1,w);y+=mx(c>>1&1,e>>1&1,w);z+=mx(c>>2,e>>2,w);q++}
+  ix[o]=n++;P.push(b[0]+(i+x/q)*h,b[1]+(j+y/q)*h,b[2]+(k+z/q)*h)}
+ for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const o=i+j*sy+k*sz,s=V[o]<0;
+  for(let t=0;t<3;t++){const d=t===0?1:t===1?sy:sz;if((V[o+d]<0)===s)continue;const u=t===0?sy:t===1?sz:1,w=t===0?sz:t===1?1:sy,a=ix[o],e=ix[o-u],c=ix[o-u-w],g=ix[o-w];if(a<0||e<0||c<0||g<0)continue;I.push(a,e,c,a,c,g)}}
+ const m=Malla(n,I.length);m.nv=n;m.ni=I.length;m.I.set(I);const e=h*.4;
+ for(let i=0;i<n;i++){let x=P[i*3],y=P[i*3+1],z=P[i*3+2];const g=norm([f(x+e,y,z)-f(x-e,y,z),f(x,y+e,z)-f(x,y-e,z),f(x,y,z+e)-f(x,y,z-e)]),d=cl(f(x,y,z),-h*.7,h*.7);x-=g[0]*d;y-=g[1]*d;z-=g[2]*d;m.P[i*3]=x;m.P[i*3+1]=y;m.P[i*3+2]=z;m.N[i*3]=g[0];m.N[i*3+1]=g[1];m.N[i*3+2]=g[2];m.U[i*2]=x;m.U[i*2+1]=y}
+ return m}
+return{sin,cos,sqrt,abs,min,max,exp,PI,floor,pow,atan2,cl,ss,mx,smin,smax,rng,noi,fbm,hex,ell,cap,hypot3,besta,tecer,cabeza,mallaCabeza,superf,Mechas,Malla,norm,cr}
 })();

@@ -316,3 +316,20 @@ body[data-theme="comic"] .btn:is([data-hp],[data-deathroll],#bHD){letter-spacing
 @media (max-width:699px){.aviso{bottom:calc(70px + env(safe-area-inset-bottom))}.mando button{font-size:.84rem}.mando .gi{width:28px;height:28px}}
 @media (prefers-reduced-motion:reduce){.aviso{animation:none}}
 }
+/* ---------- creador de heroes: corpo enteiro e grupos ---------- */
+@media screen{
+.rt-marco.enteiro{aspect-ratio:2/3}.rt-marco.enteiro::after{inset:-9% -13.5%}
+.rt-modo{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:2px;z-index:2}.rt-modo button{border:0;background:rgba(20,10,5,.55);color:#e6cf9a;font-family:var(--title);font-size:.95rem;padding:7px 11px;min-height:38px;clip-path:polygon(7px 0,100% 0,100% 100%,7px 100%,0 50%)}.rt-modo button.on{background:var(--rubric);color:#fff3d6}
+.rt-grupos{display:flex;justify-content:space-between;gap:2px;padding:5px 8px 0;min-width:0}.rt-grupos button{flex:1 1 auto;border:0;background:none;font-family:var(--title);font-size:.98rem;line-height:1;color:var(--ink2);padding:8px 3px;white-space:nowrap}.rt-grupos button.on{color:#fff3d6;background:var(--rubric);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.rt-body{grid-template-rows:minmax(0,1fr) auto auto auto}
+.figura{display:block;width:min(100%,340px);aspect-ratio:2/3;margin:22px auto 26px;padding:0;border:0;position:relative;background:#cdb27c;cursor:pointer}.figura img{width:100%;height:100%;object-fit:cover;display:block}.figura::after{content:"";position:absolute;inset:-7.5% -11%;background:var(--a-marco) center/100% 100% no-repeat;pointer-events:none}
+.figura span{display:none}.figura.sen{aspect-ratio:auto;height:auto;width:auto;background:none;margin:8px 0;padding:10px 0;color:var(--rubric);font-family:var(--title);font-size:1.15rem}.figura.sen img,.figura.sen::after{display:none}.figura.sen span{display:inline;text-decoration:underline dotted;text-underline-offset:4px}
+:is(body[data-theme="comic"],body[data-theme="moderno"]) .figura:not(.sen)::after{inset:-9px;background:none;border:16px solid transparent;border-image:var(--f-marco) 30/22px stretch}
+@media (max-width:819px){.rt-grupos button{font-size:.86rem;padding:7px 1px}.rt-tabs{justify-content:space-around}.rt-marco.enteiro{height:min(86cqh,120cqw)}.rt-modo button{font-size:.86rem;padding:6px 9px}}
+@media (max-height:620px) and (max-width:819px){.rt-tabs{padding-top:0}.rt-tabs .gi{width:24px;height:24px}.rt-tabs button{padding:3px 5px 5px;font-size:.8rem}.rt-card>.mc-head{padding:2px 14px}.rt-panel{height:140px}}
+@media (min-width:820px) and (min-height:520px){.rt-body{grid-template-rows:minmax(0,1fr)}.rt-grupos{padding:10px 12px 2px}.rt-grupos button{font-size:1.1rem;padding:10px 4px}.rt-tabs{grid-template-columns:repeat(6,1fr)}}
+}
+@media screen{.rt-panel .rt-filas,.rt-panel .rt-paletas{display:flex;flex-direction:column;gap:8px}
+@media (max-width:819px){.rt-panel{justify-content:center;gap:4px}.rt-panel .rt-filas,.rt-panel .rt-paletas{flex-direction:row;overflow-x:auto;scrollbar-width:none;align-items:center;gap:0}.rt-filas::-webkit-scrollbar,.rt-paletas::-webkit-scrollbar{display:none}.rt-panel .rt-fila{overflow:visible;flex:0 0 auto}.rt-panel .rt-fila+.rt-fila{margin-left:12px;padding-left:14px;background:linear-gradient(transparent,var(--rubric),transparent) left/1.5px 100% no-repeat}.rt-panel .rt-cores{overflow:visible;flex:0 0 auto;margin:0}.rt-panel .rt-cores+.rt-cores{margin-left:6px;padding-left:14px;background:linear-gradient(transparent,var(--rubric),transparent) left/1.5px 100% no-repeat}.rt-panel .rt-cores em{width:auto}}
+#figuraBlk .figura:not(.sen){margin-top:48px}#figuraBlk .figura:not(.sen)::after{inset:-7% -10.5%}
+}

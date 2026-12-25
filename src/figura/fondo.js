@@ -1,5 +1,5 @@
 /* ---------- fondos: paisaxe a buril, ao xeito das láminas antigas ---------- */
-function RFfondo(k){const {sin,cos,sqrt,abs,min,max,exp,PI,floor,pow,cl,ss,mx,noi,fbm}=RE,TI=[.165,.102,.07];
+function RFfondo(k,ti=1){const {sin,cos,sqrt,abs,min,max,exp,PI,floor,pow,cl,ss,mx,noi,fbm}=RE,TI=[.165,.102,.07];
  const P={pergameo:[[.95,.89,.74],[.80,.67,.44]],bosque:[[.93,.91,.74],[.42,.52,.34]],mar:[[.93,.91,.80],[.30,.49,.55]],noite:[[.62,.62,.72],[.15,.17,.31]],lume:[[.97,.84,.58],[.62,.24,.12]],pedra:[[.88,.86,.80],[.45,.43,.42]]}[k]||[[.95,.89,.74],[.80,.67,.44]];
  const C=(a,b,t)=>[mx(a[0],b[0],t),mx(a[1],b[1],t),mx(a[2],b[2],t)];
  return(x,y,o)=>{const dx=x-.46,dy=(y-.36)*1.15,r=sqrt(dx*dx+dy*dy);let c=C(P[0],P[1],ss(.10,.86,r)*.85),ink=0;const n=fbm(x*5+3,y*5);c=C(c,P[1],(n-.5)*.35+.03);
@@ -13,6 +13,4 @@ function RFfondo(k){const {sin,cos,sqrt,abs,min,max,exp,PI,floor,pow,cl,ss,mx,no
   if(k==='bosque'){for(let i=0;i<3;i++){const s=[17,11,7][i],b=[.40,.52,.66][i],gx=x*s+i*3.7,ix=floor(gx),h=noi(ix*4.7+i*9+.5,2.5),px=gx-ix-.5,top=b-.20-h*.14*(1+i*.4),t=(y-top)/(b+.22-top);if(t>0){const w=(.05+.52*t*(.72+.28*abs(((t*7+h)%1)*2-1)));const q=w*(1+.22*(noi(px*26+ix,y*90)-.5)*2)-abs(px);if(q>0||y>b+.16){const T=C([.80,.83,.63],[.23,.33,.22],[.25,.55,.92][i]);c=C(T,[.12,.17,.12],px>0?.22:0);const u=(y*92+abs(px)*16),l=abs(u-floor(u)-.5)*2;ink=ss(px>0?.55:.28,.0,l)*[.18,.30,.42][i]}}}}
   if(k==='mar'){const hz=.50;if(y<hz){const u=y*62+noi(x*5,y*9)*1.3,l=abs(u-floor(u)-.5)*2;ink=ss(.35*ss(.42,.0,y)+.03,.0,l)*.34;const nb=fbm(x*3.2+2,y*8);c=C(c,[.98,.95,.86],ss(.50,.66,nb)*.8);const mo=hz-.035-.09*max(0,fbm(x*5+4,1.5)-.36)*2.4;if(y>mo)c=C([.55,.63,.62],[.40,.50,.52],ss(mo,hz,y))}else{const t=(y-hz)/(1-hz);c=C([.56,.70,.70],[.17,.35,.43],pow(t,.55));const f=mx(80,16,pow(t,.5)),u=(pow(t,.62)*24+sin(x*f*.55+floor(pow(t,.62)*24)*2.1)*.24+noi(x*9,t*20)*.55),l=abs(u-floor(u)-.5)*2;ink=ss(.36,.05,l)*.50;const cr=ss(.80,.98,l)*noi(x*18,t*46);c=C(c,[.95,.95,.88],ss(.42,.7,cr))}}
   const vi=ss(.45,.98,sqrt((x-.5)*(x-.5)+(y-.5)*(y-.5))*1.45);c=C(c,[c[0]*.55,c[1]*.47,c[2]*.40],vi*.55);
-  o[0]=mx(c[0],TI[0],ink);o[1]=mx(c[1],TI[1],ink);o[2]=mx(c[2],TI[2],ink)}}
-/* devolve {W,H,data}; o.zoom:[cx,cy,escala] para miniaturas */
-function retratoPx(A,W,H,o={}){const lod=o.lod||1,z=o.enc||[0,-.40,3.86];const ps=RF.constrúe(A,lod);return RR.pinta(ps,W,H,{S:H/z[2],cx:z[0],cy:z[1],f:9},RFfondo(A.fondo),{sn:o.sn||(lod<.6?220:420),buril:o.buril||46})}
+  ink*=ti;o[0]=mx(c[0],TI[0],ink);o[1]=mx(c[1],TI[1],ink);o[2]=mx(c[2],TI[2],ink)}}
