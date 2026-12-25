@@ -299,3 +299,20 @@ body[data-theme="comic"] .btn:is([data-hp],[data-deathroll],#bHD){letter-spacing
 #mLive h3{margin:10px 0 4px}
 @media (max-width:699px){.lvlbanner.salva{margin:0 34px;font-size:.95rem}.lvlbanner.salva span{flex:1 1 100%}#bLibro{max-width:116px}#mobleTabs button{font-size:1rem;padding-left:10px;padding-right:10px}.andel{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}.heroe .pm{width:88px;height:105px}.salvo{grid-template-columns:1fr}.clave{font-size:1.12rem}.cabeza{flex-wrap:wrap;gap:8px 12px}.cod{width:100%;justify-content:space-between}.grupo{grid-template-columns:1fr}#mobleBody .two{grid-template-columns:1fr}}
 }
+/* ---------- conducir a partida ---------- */
+@media screen{
+.mando{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0 2px;max-width:640px}
+.mando button{border:0;background:none;color:var(--ink2);font-family:var(--title);font-size:1rem;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;line-height:1.05}.mando .gi{width:34px;height:34px}
+.mando button.on{color:var(--rubric);background:linear-gradient(90deg,transparent,var(--rubric),transparent) bottom/100% 3px no-repeat}
+.caixa{padding:10px 0 14px;max-width:720px;background:linear-gradient(90deg,var(--rule),transparent) bottom/100% 1.5px no-repeat}.caixa input:not([type=checkbox]),.caixa textarea{width:100%;font-size:1.05rem;margin-bottom:6px}.caixa .linha input,.caixa .linha select{width:auto;margin:0}.caixa h3 small{color:var(--ink2)}
+.quenes{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.acc2{display:flex;gap:4px;align-items:center;flex:none}
+.escena{margin:12px 0;padding:4px 0 4px 18px;background:linear-gradient(var(--rubric),transparent) left/3px 100% no-repeat}.escena b{font-family:var(--title);font-weight:400;font-size:1.35rem;color:var(--rubric)}.escena p{margin:4px 0 0;font-size:1.12rem;white-space:pre-line;line-height:1.45}
+.sesion{margin:8px 0}.sesion b{font-family:var(--title);font-weight:400;font-size:1.1rem;color:var(--rubric)}.sesion small{font-style:italic;color:var(--ink2)}.sesion p{margin:2px 0 0;white-space:pre-line}
+.membro details summary{cursor:pointer;font-style:italic;color:var(--ink2);font-size:.92rem;padding:4px 0}.heroe .abrir em{font-size:.9rem;color:var(--verd)}.orde strong{font-family:'Cinzel L',var(--title);font-size:1.1rem;color:var(--rubric);font-style:normal}
+.aviso{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(430px,calc(100vw - 24px));display:grid;grid-template-columns:1fr auto auto;gap:0 8px;align-items:center;padding:8px 10px;border:14px solid transparent;border-image:var(--a-placa) 44 fill/22px/3px stretch;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6));color:var(--ink);animation:sobe .35s ease-out}
+.aviso[hidden]{display:none}.aviso b{grid-column:1/-1;font-family:var(--title);font-weight:400;color:var(--rubric);font-size:1.02rem;line-height:1}.aviso p{margin:0;font-size:1.18rem;line-height:1.2;overflow-wrap:anywhere}
+:is(body[data-theme="comic"],body[data-theme="moderno"]) .aviso{border-image:var(--f-panel) 30 fill/24px/4px stretch}
+@keyframes sobe{from{opacity:0;transform:translate(-50%,30px)}}
+@media (max-width:699px){.aviso{bottom:calc(70px + env(safe-area-inset-bottom))}.mando button{font-size:.84rem}.mando .gi{width:28px;height:28px}}
+@media (prefers-reduced-motion:reduce){.aviso{animation:none}}
+}
