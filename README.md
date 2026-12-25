@@ -28,3 +28,6 @@ Siluetas de [game-icons.net](https://game-icons.net) (CC BY 3.0). Tipografías E
 
 ## Heroes, partidas e copia na nube
 O botón co nome do heroe abre o moble dos libros: **Heroes** (cambiar, duplicar, volver atrás, papeleira), **Partidas** (o grupo en directo) e **A salvo** (clave, QR e copia nun ficheiro). Código en `src/nube.js`, base de datos en `supabase-dnd.sql` e explicación en `INSTALAR-SUPABASE.md`.
+
+## Conducir unha partida
+Quen crea a partida é o máster e ten cinco ferramentas (`src/conducir.js`): **Escena** (texto que ve o grupo, con escenas preparadas), **Pedir tirada** (con CD segreda; a iniciativa ordena soa o combate), **Dar e quitar** (vida, experiencia, ouro, obxectos, estados, mensaxes), **Segredos** (notas que non se mandan a ninguén) e **Comezar / Rematar** a sesión (reparte experiencia e escribe a crónica). O máster nunca escribe nas follas alleas: o xogador recibe un aviso e aplícao cun toque.
