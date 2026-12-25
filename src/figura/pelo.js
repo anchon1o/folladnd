@@ -7,14 +7,14 @@ function RFpelo(c){
  const dcab=(p)=>{const h=volta(RH,p);let d=ell(h[0],h[1]-.30,h[2]+.16,.685,.665,.82);d=min(d,ell(h[0],h[1]+.20,h[2]-.06,.565,.68,.56));return d};
  const grad=(D,p)=>{const e=.02,d=D(p);return norm([D([p[0]+e,p[1],p[2]])-d,D([p[0],p[1]+e,p[2]])-d,D([p[0],p[1],p[2]+e])-d])};
  const cran=d=>{let t=1.4;for(let k=0;k<14;k++){const s=f(d[0]*t,.1+d[1]*t,-.12+d[2]*t);t-=s*.9;if(s<.002)break}return[d[0]*t,.1+d[1]*t,-.12+d[2]*t]};
- const tapa=p=>!!A._gorro&&(A._gorro==='carapucha'?(p[1]>.40||p[2]<.12):p[1]>(A._gorro==='pano'?.10:.30)-(p[2]<.2?.12:0));
+ const tapa=p=>!!A._gorro&&(A._gorro==='carapucha'?(p[1]>.62||p[2]<.12):p[1]>(A._gorro==='pano'?.10:.30)-(p[2]<.2?.12:0));
  const roots=[],mete=(d,o={},mar=0)=>{const p=cran(norm(d));if(nacemento(p[0],p[1],p[2])<mar||tapa(p))return;roots.push(Object.assign({p,d:norm(d)},o))};
  const PA=est==='raia'?.30:est==='melena'?-.18:.02,GA=PI*(3-sqrt(5)),j=k=>(r()-.5)*k;
  if(est==='curto'){const C=norm([.10,.86,-.50]),S=norm(RE.cr(C,[0,0,1])),W=RE.cr(S,C);for(let k=5;k>=0;k--){const th=.10+k*.31,n=k?8+k*5:6;for(let i=0;i<n;i++){const a=(i+(k%2)*.5+j(.4))/n*2*PI,sx=S.map((v,q)=>v*cos(a)+W[q]*sin(a));mete(C.map((v,q)=>v*cos(th)+sx[q]*sin(th)),{v:.35+.65*(5-k)/5,dir:sx.map((v,q)=>v*cos(th)-C[q]*sin(th))})}}}
  else if(est==='rizado'){for(let i=0;i<E.n*1.75;i++){const y=1-(i+.5)/E.n*1.05,rr=sqrt(max(0,1-y*y)),an=i*GA;if(y<-1)break;mete([cos(an)*rr,y,sin(an)*rr],{v:.4+.6*r()})}}
  else if(est==='cresta'){for(let k=0;k<13;k++)for(const s of[-1,0,1]){const a=mx(1.02,-1.15,(k+(s?.5:0))/12.5);mete([s*.13,cos(a)*.98,sin(a)],{v:1,L:mx(.75,1.15,sin(min(1,(k+1)/11)*PI))*(s?.82:1)},-.02)}}
  else if(est==='atras'||est==='mono'){for(let k=4;k>=0;k--){const n=est==='mono'?13:12;for(let i=0;i<n;i++){const x=mx(-1.45,1.45,(i+.5+j(.3))/n),la=mx(.92,-.75,k/4.4);mete([sin(x),cos(x)*cos(la)*1.0,sin(la)*mx(1,.35,abs(sin(x)))],{v:.45+.55*k/4})}}}
- else{const F0=est==='trenzas'?2:3;for(let k=F0-1;k>=0;k--){const ph=est==='trenzas'?[.05,.75][k]:(A._gorro?[.95,1.22,1.48]:[.045,.55,1.08])[k],n=est==='trenzas'?10:[15,10,9][k];for(const s of[-1,1])for(let i=0;i<n;i++){const la=mx(est==='trenzas'?.86:1.02,-1.38,(i+(k%2)*.5+j(.25))/(n-.5)),a=PA+s*ph,b=a+s*.3;mete([sin(a)*cos(la),cos(a)*cos(la),sin(la)],{s,v:A._gorro?.6:[1,.42,.12][k],dir:[(sin(b)-sin(a))*cos(la),(cos(b)-cos(a))*cos(la)+.02,-.06+(la<-.8?-.05:0)]},k?0:-.01)}}}
+ else{const F0=est==='trenzas'?2:3;for(let k=F0-1;k>=0;k--){const ph=est==='trenzas'?[.05,.75][k]:(A._gorro==='carapucha'?[.40,.85,1.30]:A._gorro?[.95,1.22,1.48]:[.045,.55,1.08])[k],n=est==='trenzas'?10:[15,10,9][k];for(const s of[-1,1])for(let i=0;i<n;i++){const la=mx(est==='trenzas'?.86:1.02,-1.38,(i+(k%2)*.5+j(.25))/(n-.5)),a=PA+s*ph,b=a+s*.3;mete([sin(a)*cos(la),cos(a)*cos(la),sin(la)],{s,v:A._gorro?.6:[1,.42,.12][k],dir:[(sin(b)-sin(a))*cos(la),(cos(b)-cos(a))*cos(la)+.02,-.06+(la<-.8?-.05:0)]},k?0:-.01)}}}
  const part=est==='raia'?.24:est==='longo'||est==='ondas'?.05:est==='melena'?-.14:0,B=[0,.98,-.66];
  const mecha=(o)=>{const p0=o.p;const n0=norm([p0[0],p0[1]-.15,p0[2]+.15]);let p=p0.slice(),dir;const L=mx(E.len[0],E.len[1],r())*(o.L||1),ds=L/(ns-1),vol=E.vol*(o.v||1)*(.8+.4*r()),fr=ss(.1,.5,p0[2]),lado=o.s||((p0[0]-part)>=0?1:-1);
   if(est==='curto')dir=[o.dir[0]+fr*.55,o.dir[1]+fr*.35,o.dir[2]-fr*.15];

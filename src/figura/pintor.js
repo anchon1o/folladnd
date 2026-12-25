@@ -44,7 +44,9 @@ function sombras(ps,n,ex,oy){const Z=new Float32Array(n*n).fill(-1e9),S=n/ex;
 function borra(A,W,H,r){const T=new Float32Array(W*H);for(let y=0;y<H;y++){let s=0;const o=y*W;for(let x=-r;x<=r;x++)s+=A[o+cl(x,0,W-1)];for(let x=0;x<W;x++){T[o+x]=s/(2*r+1);s+=A[o+min(W-1,x+r+1)]-A[o+max(0,x-r)]}}
  for(let x=0;x<W;x++){let s=0;for(let y=-r;y<=r;y++)s+=T[cl(y,0,H-1)*W+x];for(let y=0;y<H;y++){A[y*W+x]=s/(2*r+1);s+=T[min(H-1,y+r+1)*W+x]-T[max(0,y-r)*W+x]}}}
 /* pinta: base + lavado + fío de luz. o.acabado: pintada | comic | gravado */
+let FM={k:'',d:null};/* o fondo gárdase: ao xirar ou cambiar roupa non se repite */
 function pinta(ps,W,H,cam,fondo,o={}){
+ const fb=o.bloque||1,FW=Math.ceil(W/fb),FH=Math.ceil(H/fb),fk=o.fk+'|'+FW+'x'+FH;if(FM.k!==fk||!o.fk)FM={k:fk,d:new Float32Array(FW*FH*3).fill(-1)};const FD=FM.d;
  const B=buffers(W,H),VX=o.vista||ID,ac=o.acabado||'pintada',CO=ac==='comic',GR=ac==='gravado';ps.forEach(p=>mundo(p,VX));ps.forEach((p,i)=>raster(B,p,i+1,cam));const sh=sombras(ps,o.sn||420,o.ext||4.6,o.oy??-.5);
  const n=W*H,{z,id,nx,ny,nz}=B,esc=cam.S/200,E=o.esc||1;
  const A1=new Float32Array(n),A2=new Float32Array(n);let fz=-1e9;for(let k=0;k<n;k++)if(id[k]&&(fz===-1e9||z[k]<fz))fz=z[k];fz=max(fz,-1.6*E);for(let k=0;k<n;k++){const q=id[k]?z[k]:fz;A1[k]=q;A2[k]=q}
@@ -52,7 +54,7 @@ function pinta(ps,W,H,cam,fondo,o={}){
  for(let k=0;k<n;k++)if(id[k]){const l=1/(sqrt(nx[k]*nx[k]+ny[k]*ny[k]+nz[k]*nz[k])||1);nx[k]*=l;ny[k]*=l;nz[k]*=l;if(nz[k]<-.05&&!ps[id[k]-1].un){nx[k]=-nx[k];ny[k]=-ny[k];nz[k]=-nz[k]}}
  const out=new Uint8ClampedArray(n*4),c=[0,0,0],aux={},rc=max(1,Math.round(1.7*esc*E)),luces=[];for(const p of ps)if(p.brillo){const g=p.G,b=p.brillo,[x,y,q]=b.p.map(v=>v*g.s),X=g.r[0]*x+g.r[1]*y+g.r[2]*q+g.t[0],Y=g.r[3]*x+g.r[4]*y+g.r[5]*q+g.t[1],Z=g.r[6]*x+g.r[7]*y+g.r[8]*q+g.t[2],s=cam.S*cam.f/(cam.f-Z);luces.push({X,Y,Z,x:W/2+(X-cam.cx)*s,y:H/2-(Y-cam.cy)*s,r:b.r*g.s*s,R:b.r*g.s,c:b.c,k:b.k||1})}
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x,i=id[k];
-  if(!i){fondo(x/W,y/H,c);let[r,g,b]=c;for(const l of luces){const dx=x-l.x,dy=y-l.y,q=exp(-(dx*dx+dy*dy)/(l.r*l.r))*.62*l.k;r+=l.c[0]*q;g+=l.c[1]*q;b+=l.c[2]*q}out[k*4]=r*255;out[k*4+1]=g*255;out[k*4+2]=b*255;out[k*4+3]=255;continue}
+  if(!i){const fq=((y/fb|0)*FW+(x/fb|0))*3;if(FD[fq]<0){fondo((x/fb|0)/FW,(y/fb|0)/FH,c);FD[fq]=c[0];FD[fq+1]=c[1];FD[fq+2]=c[2]}let r=FD[fq],g=FD[fq+1],b=FD[fq+2];for(const l of luces){const dx=x-l.x,dy=y-l.y,q=exp(-(dx*dx+dy*dy)/(l.r*l.r))*.62*l.k;r+=l.c[0]*q;g+=l.c[1]*q;b+=l.c[2]*q}out[k*4]=r*255;out[k*4+1]=g*255;out[k*4+2]=b*255;out[k*4+3]=255;continue}
   const p=ps[i-1],Z=z[k],q=cam.S*cam.f/(cam.f-Z),X=(x+.5-W/2)/q+cam.cx,Y=-(y+.5-H/2)/q+cam.cy;
   let a=nx[k],b=ny[k],d=nz[k];const g0=p.G,R=g0.r,wx=(X-g0.t[0])/g0.s,wy=(Y-g0.t[1])/g0.s,wz=(Z-g0.t[2])/g0.s;
   aux.nx=a;aux.ny=b;aux.nz=d;aux.X=R[0]*wx+R[3]*wy+R[6]*wz;aux.Y=R[1]*wx+R[4]*wy+R[7]*wz;aux.Z=R[2]*wx+R[5]*wy+R[8]*wz;if(p.volve)p.volve(aux);aux.lx=R[0]*a+R[3]*b+R[6]*d;aux.ly=R[1]*a+R[4]*b+R[7]*d;aux.lz=R[2]*a+R[5]*b+R[8]*d;

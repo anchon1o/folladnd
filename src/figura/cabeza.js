@@ -116,7 +116,7 @@ function cabezaH(A,lod,dcor,tocar){
    q.bota(pts,[s*.25,.1,1],ce.t*(h?.8:1),.030,s*3+h+20,v=>(v<.10?.62+v*3.8:v<.55?1:mx(1,.10,(v-.55)/.45)))}}
   const cc=cp.map((v,i)=>v*.62+pel[i]*.04);pon(q.m,M.pelo,rampla(cc,{hs:15}),{R:RH,luz:[.3,.25,.2],linha:.25,senSombra:1})}
  /* --- orellas --- */
- {const T={humana:[0,0,0,1],mediana:[.05,.10,.0,1.12],medioelfo:[.12,.26,-.06,1],elfa:[.26,.52,-.16,1],orca:[.34,.20,-.06,1.1],gnoma:[.14,.12,.0,1.42],trasno:[.62,.16,-.22,1.65],felina:null,ningunha:null}[A.orellas];if(T)for(const s of[-1,1]){const g=(u,v)=>{const an=u*2*PI,ro=v;let x=cos(an),y=sin(an);const hel=1-.16*max(0,-y);let X=.115*x*hel*T[3],Y=(.185*y-.02*ss(.3,-.6,y))*T[3];
+ {const T={humana:[0,0,0,1],mediana:[.05,.10,.0,1.12],medioelfo:[.12,.26,-.06,1],elfa:[.26,.52,-.16,1],orca:[.34,.20,-.06,1.1],gnoma:[.14,.12,.0,1.42],trasno:[.62,.16,-.22,1.65],felina:null,ningunha:null}[A.orellas];if(T&&!(A.tocado==='carapucha'&&T[1]<.2&&T[0]<.2))for(const s of[-1,1]){const g=(u,v)=>{const an=u*2*PI,ro=v;let x=cos(an),y=sin(an);const hel=1-.16*max(0,-y);let X=.115*x*hel*T[3],Y=(.185*y-.02*ss(.3,-.6,y))*T[3];
     const pu=pow(max(0,y),2.2)*ss(-.9,.4,x+.35);const rad=ro;let px=X*rad,py=Y*rad;const pt=pow(rad,1.6)*pu;
     // borda enrolada, cuncha afundida
     const z0=.050*ss(.60,.84,rad)-.075*ss(1,.88,rad)*0-.055*ss(.66,.10,rad)+.030*exp(-pow((rad-.50)/.10,2))*ss(-.6,.6,y+.2)-.06*ss(.90,1,rad);
