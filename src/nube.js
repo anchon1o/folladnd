@@ -99,10 +99,10 @@ async function limpaLixo(){const vello=LIXO.filter(x=>x.t<Date.now()-60*864e5);f
 async function nubeActiva(){if(NB.clave)return true;const k=nubeClaveNova();
  try{await nube('crea',{p_clave:k})}catch(e){avisa(e);return false}
  NB=Object.assign(NB,{clave:k,revs:{},susio:{},sinal:{},ret:{}});await saveNow();for(const m of index){const c=await leFolla(m.id);if(c&&!isEmpty(c))NB.susio[m.id]=1}await saveNB();await nubeSube();return true}
-async function nubeAbre(t){const k=nubeClaveLimpa(t);if(!k){toast(AVISOS.clave_mala);return false}if(k===NB.clave){nubeBaixa(true);return true}
- if(NB.clave&&!confirm('Este aparello xa ten outro libro na nube. Se segues, os heroes de aquí xúntanse co libro novo. O outro segue intacto coa súa clave.'))return false;
+async function nubeAbre(t,calado){const k=nubeClaveLimpa(t);if(!k){toast(AVISOS.clave_mala);return false}if(k===NB.clave){nubeBaixa(true);return true}
+ if(NB.clave&&!calado&&!confirm('Este aparello xa ten outro libro na nube. Se segues, os heroes de aquí xúntanse co libro novo. O outro segue intacto coa súa clave.'))return false;
  const vella=NB.clave;NB.clave=k;try{await nube('lista',{})}catch(e){NB.clave=vella;avisa(e);return false}
- Object.assign(NB,{revs:{},susio:{},sinal:{},ret:{},partida:'',borrar:[]});PA=null;MINAS=[];await saveNB();await nubeBaixa(false);toast('Libro aberto neste aparello');return true}
+ Object.assign(NB,{revs:{},susio:{},sinal:{},ret:{},partida:'',borrar:[]});PA=null;MINAS=[];await saveNB();await nubeBaixa(false);if(!calado)toast('Libro aberto neste aparello');return true}
 async function nubeSolta(){Object.assign(NB,{clave:'',revs:{},susio:{},sinal:{},ret:{},partida:'',borrar:[]});nubeErro='';PA=null;MINAS=[];await saveNB();renderLive();pintaAviso();nubeEstado();pintaLibro()}
 const ligazon=(q,v)=>location.origin+location.pathname+'#'+q+'='+v;
 async function pintaQR(el,t){if(!el)return;const ok=window.qrcode||await loadLib('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js');if(!ok||!window.qrcode||!el.isConnected)return;try{const q=qrcode(0,'M');q.addData(t);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){}}
@@ -251,4 +251,5 @@ async function nubeArranca(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if($('#saveState').textContent==='Gardando…')saveNow()}else if(NB.clave){if(Date.now()-NB.ultima>15000)nubeBaixa(false);partidaVe(true)}});
  window.addEventListener('pagehide',()=>{if($('#saveState').textContent==='Gardando…')saveNow()});
 }
-if(window.__listo)nubeArranca();else document.addEventListener('libro-listo',nubeArranca,{once:true});
+/* carné de Cagando: garda a clave do libro para abrilo en calquera móbil (cagar.vercel.app/carne-xogo.js) */
+window.CARNE_LIBRO={listo:new Promise(f=>{const vai=()=>nubeArranca().catch(()=>{}).then(f);if(window.__listo)vai();else document.addEventListener('libro-listo',vai,{once:true})}),le:()=>NB.clave,abre:k=>nubeAbre(k,true),crea:nubeActiva};
